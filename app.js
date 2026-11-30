@@ -490,7 +490,7 @@ function offerResume(){
  const p=st.perf||s[st.k]||{},title=st.show?String(st.tracks[st.part].title).replace(/\s*-*>\s*$/,''):s.name;
  $('#now-title').textContent=`Pick up where you left off: ${title}${p.date?', '+ticketDate(p.date).short:''}`;
  const b=document.createElement('button');b.type='button';b.id='resume';b.className='resume-btn';
- b.textContent=st.t>0?`▶ Resume at ${clock(st.t)}`:'▶ Resume';
+ b.innerHTML=icon('play')+(st.t>0?`Resume at ${clock(st.t)}`:'Resume');
  b.onclick=()=>{queue=[];playHistory=[];
   if(st.t>0)audio.addEventListener('loadedmetadata',()=>{try{audio.currentTime=st.t}catch{}},{once:true});
   play(s,st.k,st.part,st.tracks,st.show,st.perf)};
