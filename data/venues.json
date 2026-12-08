@@ -1,0 +1,299 @@
+{
+ "_about": "One name per venue. \"names\" maps \"venue|city\" as it appears in the data to the [venue, city] the site shows; \"cities\" fixes city names. tools/build_pages.py applies both to shows.json on every build.",
+ "cities": {
+  "Landover , MD": "Landover, MD",
+  "New York , NY": "New York, NY",
+  "Washington DC, DC": "Washington, DC",
+  "Washington, D.C.": "Washington, DC"
+ },
+ "names": {
+  "Alpine Valley Music Theater|East Troy, WI": [
+   "Alpine Valley Music Theatre",
+   "East Troy, WI"
+  ],
+  "Assembly Hall, University of Illinois|Champaign-Urbana, IL": [
+   "Assembly Hall - University Of Illinois",
+   "Champaign-Urbana, IL"
+  ],
+  "Auditorium Theater|Chicago, IL": [
+   "Auditorium Theatre",
+   "Chicago, IL"
+  ],
+  "Autzen Stadium - University of Oregon|Eugene, OR": [
+   "Autzen Stadium, U. of Oregon",
+   "Eugene, OR"
+  ],
+  "Autzen Stadium, University Of Oregon|Eugene, OR": [
+   "Autzen Stadium, U. of Oregon",
+   "Eugene, OR"
+  ],
+  "Barton Hall, Cornell University|Ithaca, NY": [
+   "Barton Hall - Cornell University",
+   "Ithaca, NY"
+  ],
+  "Barton Hall, Cornell U|Ithaca, NY": [
+   "Barton Hall - Cornell University",
+   "Ithaca, NY"
+  ],
+  "Berkeley Community Theatre|Berkeley, CA": [
+   "Berkeley Community Theater",
+   "Berkeley, CA"
+  ],
+  "Cameron Indoor Stadium|Durham, NC": [
+   "Cameron Indoor Stadium, Duke U",
+   "Durham, NC"
+  ],
+  "Capitol Theatre|Passaic, NJ": [
+   "Capitol Theater",
+   "Passaic, NJ"
+  ],
+  "Capitol Theatre|Port Chester, NY": [
+   "Capitol Theater",
+   "Port Chester, NY"
+  ],
+  "Civic Auditorium|San Francisco, CA": [
+   "San Francisco Civic Auditorium",
+   "San Francisco, CA"
+  ],
+  "Civic Auditorium|Santa Monica, CA": [
+   "Santa Monica Civic Auditorium",
+   "Santa Monica, CA"
+  ],
+  "Civic Center|Baltimore, MD": [
+   "Baltimore Civic Center",
+   "Baltimore, MD"
+  ],
+  "Civic Center|Hartford, CT": [
+   "Hartford Civic Center",
+   "Hartford, CT"
+  ],
+  "Civic Center|Roanoke, VA": [
+   "Roanoke Civic Center",
+   "Roanoke, VA"
+  ],
+  "Coliseum Stadium|Oakland, CA": [
+   "Oakland-Alameda County Coliseum Stadium",
+   "Oakland, CA"
+  ],
+  "Eagle's Auditorium|Seattle, WA": [
+   "Eagles Auditorium",
+   "Seattle, WA"
+  ],
+  "Family Dog at The Great Highway|San Francisco, CA": [
+   "Family Dog at the Great Highway",
+   "San Francisco, CA"
+  ],
+  "Folsom Field, U of Colorado|Boulder, CO": [
+   "Folsom Field, University Of Colorado",
+   "Boulder, CO"
+  ],
+  "Fox Theatre|Atlanta, GA": [
+   "Fox Theater",
+   "Atlanta, GA"
+  ],
+  "Freeborn Hall, University of California|Davis, CA": [
+   "Freeborn Hall, UC Davis",
+   "Davis, CA"
+  ],
+  "Golden Hall|San Diego, CA": [
+   "Golden Hall, Community Concourse",
+   "San Diego, CA"
+  ],
+  "Greek Theater, U. of California|Berkeley, CA": [
+   "Greek Theatre, U. Of California",
+   "Berkeley, CA"
+  ],
+  "Greek Theater, University Of California|Berkeley, CA": [
+   "Greek Theatre, U. Of California",
+   "Berkeley, CA"
+  ],
+  "Greek Theatre - University of California|Berkeley, CA": [
+   "Greek Theatre, U. Of California",
+   "Berkeley, CA"
+  ],
+  "Greek Theatre, University Of California|Berkeley, CA": [
+   "Greek Theatre, U. Of California",
+   "Berkeley, CA"
+  ],
+  "GrugaHalle|Essen, Germany": [
+   "Grugahalle",
+   "Essen, Germany"
+  ],
+  "Henry J Kaiser Convention Center|Oakland, CA": [
+   "Henry J. Kaiser Convention Center",
+   "Oakland, CA"
+  ],
+  "Henry J. Kaiser Auditorium|Oakland, CA": [
+   "Henry J. Kaiser Convention Center",
+   "Oakland, CA"
+  ],
+  "International Amphitheater|Chicago, IL": [
+   "International Amphitheatre",
+   "Chicago, IL"
+  ],
+  "JFK Stadium|Philadelphia, PA": [
+   "John F Kennedy Stadium",
+   "Philadelphia, PA"
+  ],
+  "Jefferson Civic Center Coliseum|Birmingham, AL": [
+   "Birmingham-Jefferson Civic Center Coliseum",
+   "Birmingham, AL"
+  ],
+  "Los Angeles Sports Arena|Los Angeles, CA": [
+   "Sports Arena",
+   "Los Angeles, CA"
+  ],
+  "Marin County Veteran's Auditorium|San Rafael, CA": [
+   "Marin County Veterans Auditorium",
+   "San Rafael, CA"
+  ],
+  "McArthur Court, University of Oregon|Eugene, OR": [
+   "McArthur Court, U of Oregon",
+   "Eugene, OR"
+  ],
+  "Memorial Coliseum|Portland, OR": [
+   "Portland Memorial Coliseum",
+   "Portland, OR"
+  ],
+  "Music Hall|Boston, MA": [
+   "Boston Music Hall",
+   "Boston, MA"
+  ],
+  "O'Keefe Center|Toronto, ON": [
+   "O'Keefe Center",
+   "Toronto, Canada"
+  ],
+  "Oakland-Alameda County Coliseum Arena|Oakland, CA": [
+   "Oakland Coliseum Arena",
+   "Oakland, CA"
+  ],
+  "Olympia Theater|Paris": [
+   "Olympia Theater",
+   "Paris, France"
+  ],
+  "Olympiahalle|Munich, Germany": [
+   "Olympia Halle",
+   "Munich, Germany"
+  ],
+  "P.N.E. Garden Auditorium|Vancouver, Canada": [
+   "P.N.E. Garden Auditorium",
+   "Vancouver, British Columbia"
+  ],
+  "Paramount Theatre|Portland, OR": [
+   "Paramount Theater",
+   "Portland, OR"
+  ],
+  "Patrick Gymnasium, U of Vermont|Burlington, VT": [
+   "Patrick Gymnasium - University of Vermont",
+   "Burlington, VT"
+  ],
+  "Pauley Ballroom, UC Berkeley|Berkeley, CA": [
+   "Pauley Ballroom, U. of California",
+   "Berkeley, CA"
+  ],
+  "Pauley Pavilion - University of California|Los Angeles, CA": [
+   "Pauley Pavilion, UCLA",
+   "Los Angeles, CA"
+  ],
+  "Performing Arts Center|Milwaukee, WI": [
+   "Milwaukee Performing Arts Center",
+   "Milwaukee, WI"
+  ],
+  "Pittsburgh Civic Arena|Pittsburgh, PA": [
+   "Civic Arena",
+   "Pittsburgh, PA"
+  ],
+  "Polo Field - Golden Gate Park|San Francisco, CA": [
+   "Polo Field, Golden Gate Park",
+   "San Francisco, CA"
+  ],
+  "Public Hall|Cleveland, OH": [
+   "Cleveland Public Hall",
+   "Cleveland, OH"
+  ],
+  "Rainbow Theater|London, EN": [
+   "Rainbow Theater",
+   "London, England"
+  ],
+  "Rainbow Theatre|London, England": [
+   "Rainbow Theater",
+   "London, England"
+  ],
+  "Red Rocks Amphitheater|Morrison, CO": [
+   "Red Rocks Amphitheatre",
+   "Morrison, CO"
+  ],
+  "Sam Boyd Silver Bowl|Las Vegas, NV": [
+   "Sam Boyd Silver Bowl, U.N.L.V.",
+   "Las Vegas, NV"
+  ],
+  "Santa Fe Downs|Santa FE, NM": [
+   "Santa Fe Downs",
+   "Santa Fe, NM"
+  ],
+  "Soldier's And Sailors Memorial Hall|Kansas City, KS": [
+   "Soldiers' and Sailors' Memorial Hall",
+   "Kansas City, KS"
+  ],
+  "Soldiers and Sailors Memorial Hall|Kansas City, KS": [
+   "Soldiers' and Sailors' Memorial Hall",
+   "Kansas City, KS"
+  ],
+  "Spectrum|Philadelphia, PA": [
+   "The Spectrum",
+   "Philadelphia, PA"
+  ],
+  "Star Theatre|Phoenix, AZ": [
+   "Phoenix Star Theatre",
+   "Phoenix, AZ"
+  ],
+  "Strand Lyceum|London, England": [
+   "The Strand Lyceum",
+   "London, England"
+  ],
+  "The Electric Theatre|Chicago, IL": [
+   "Electric Theater",
+   "Chicago, IL"
+  ],
+  "The Family Dog at the Great Highway (?)|San Francisco, CA": [
+   "Family Dog at the Great Highway",
+   "San Francisco, CA"
+  ],
+  "The Greek Theatre - University of California|Berkeley, CA": [
+   "Greek Theatre, U. Of California",
+   "Berkeley, CA"
+  ],
+  "The Matrix|San Francisco, CA": [
+   "Matrix",
+   "San Francisco, CA"
+  ],
+  "The Music Box|Omaha, Nb": [
+   "The Music Box",
+   "Omaha, NE"
+  ],
+  "The Pyramid|Memphis, TN": [
+   "Pyramid Arena",
+   "Memphis, TN"
+  ],
+  "Tivolis Koncertsal|Copenhagen, DN": [
+   "Tivolis Koncertsal",
+   "Copenhagen, Denmark"
+  ],
+  "Tower Theatre|Upper Darby, PA": [
+   "The Tower Theatre",
+   "Upper Darby, PA"
+  ],
+  "Uptown Theatre|Chicago, IL": [
+   "Uptown Theater",
+   "Chicago, IL"
+  ],
+  "Warfield Theatre|San Francisco, CA": [
+   "Warfield Theater",
+   "San Francisco, CA"
+  ],
+  "Wembley Empire Pool|London": [
+   "Wembley Empire Pool",
+   "London, England"
+  ]
+ }
+}

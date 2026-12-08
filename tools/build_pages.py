@@ -234,7 +234,10 @@ def plays_html(name, data):
         return ''
     top = max(by_year.items(), key=lambda kv: len(kv[1]))
     n = len(counted(data))
-    out = [f'<h3>Every time they played it</h3><p>In the setlists on this site, the Grateful Dead played {esc(name)} '
+    first_y, last_y = counted(data)[0][0][:4], counted(data)[-1][0][:4]
+    out = [f'<h3>Every {esc(name)}</h3><p class="plays-sub">{n} {"show" if n == 1 else "shows"}, '
+           f'{first_y if first_y == last_y else first_y + " to " + last_y}</p>'
+           f'<p>In the setlists on this site, the Grateful Dead played {esc(name)} '
            f'{n} {"time" if n == 1 else "times"}, from {counted(data)[0][0][:4]} to {counted(data)[-1][0][:4]}. '
            f'They played it most in {top[0]} ({len(top[1])} {"time" if len(top[1]) == 1 else "times"}).</p>']
     out += [f'<p><strong>{y}</strong> ({len(ds)}): ' + ', '.join(show_link(d, short_date(d)) for d in ds) + '</p>'
@@ -498,13 +501,26 @@ def main():
             if k in ('first', 'last') and pick_on(s, k).get('date') != d:
                 raise SystemExit(f"{s['name']}: the {k} card says {pick_on(s, k).get('date')}, data/rulings.json says {d}")
     raw_shows = flb.load_shows()
+    # One name per venue (data/venues.json), so a show page never says "Washington DC, DC" and a venue
+    # isn't spelled three ways; applied to the data file itself so search, This Day and the archive agree
+    vfile = flb.ROOT / 'data' / 'venues.json'
+    V = json.loads(vfile.read_text()) if vfile.exists() else {}
+    renamed = 0
+    for sh in raw_shows:
+        c = V.get('cities', {}).get(sh.get('c'), sh.get('c'))
+        v, c = V.get('names', {}).get(f"{sh.get('v')}|{c}", (sh.get('v'), c))
+        if (v, c) != (sh.get('v'), sh.get('c')):
+            renamed += 1
+            sh['v'], sh['c'] = v, c
+    if renamed and args.check:
+        raise SystemExit(f'{renamed} shows in shows.json need their venue names from data/venues.json; run build_pages.py')
     # x: not a Grateful Dead concert (left out of This Day and every count); xs: a real show whose setlist (read
     # from a tape filed under the wrong date) isn't counted
     ignore = {d for d, r in rulings.R.get('shows', {}).items() if r.get('setlist') == 'ignore' and 'counts' not in r}
     marks = {d: rulings.show_status(d, e)[1] for d, e in setlists.items() if not rulings.show_status(d, e)[0]}
     marks.update({d: r['reason'] for d, r in rulings.R.get('shows', {}).items() if r.get('counts') is False})
     xs = {d: marks.pop(d) for d in ignore if d in marks and not setlists.get(d, {}).get('notConcert')}
-    if any(s.get('x') != marks.get(s['d']) or s.get('xs') != xs.get(s['d']) for s in raw_shows) and not args.check:
+    if (renamed or any(s.get('x') != marks.get(s['d']) or s.get('xs') != xs.get(s['d']) for s in raw_shows)) and not args.check:
         for s in raw_shows:
             s.pop('x', None)
             s.pop('xs', None)
@@ -514,12 +530,32 @@ def main():
                 s['xs'] = xs[s['d']]
         flb.save_shows(raw_shows)
         flb.bump_data_version('shows.json')
-        print(f'Marked {sum(s["d"] in marks for s in raw_shows)} shows in shows.json as not counted.')
+        print(f'Marked {sum(s["d"] in marks for s in raw_shows)} shows in shows.json as not counted.'
+              + (f' Renamed the venue of {renamed}.' if renamed else ''))
     # The play count the site shows is our own history count (the shows in "Every time they played it")
     def tally(s):
         data = plays_by[s['name']] or {'plays': []}
         t = sum(1 for p in data['plays'] if len(p) > 4 and p[4] == 't')
         return {'played': len(counted(data)) or None, 'teased': t or None}
+    # Song cards and runners-up carry their own venue text; give them the same one name per venue
+    moved = 0
+    for song in songs:
+        for k in ('first', 'last', 'best'):
+            for pk in [song.get(k) or {}] + list((song.get(k) or {}).get('runnersUp') or []):
+                if not (pk.get('venue') or pk.get('venueName')):
+                    continue
+                v0, c0 = place(pk)
+                c = V.get('cities', {}).get(c0, c0)
+                v, c = V.get('names', {}).get(f'{v0}|{c}', (v0, c))
+                if (v, c) != (v0, c0):
+                    moved += 1
+                    pk['venue'], pk['venueName'], pk['city'] = f'{v} - {c}', v, c
+    if moved and not args.check:
+        flb.save_songs(songs)
+        flb.bump_data_version('songs.json')
+        print(f'Renamed the venue on {moved} song cards in songs.json.')
+    elif moved:
+        raise SystemExit(f'{moved} song cards need their venue names from data/venues.json; run build_pages.py')
     stale = [s for s in songs if s.get('kind') != 'sequence'
              and any(s.get(k) != v for k, v in tally(s).items())]
     if stale and not args.check:
@@ -536,6 +572,7 @@ def main():
         print(f'{len(stale)} songs have a stale play count in songs.json.')
     template = TEMPLATE.read_text()
     template = sub(template, NAV, '<nav id="songs" aria-label="Song collection">' + song_list_html(songs) + '</nav>')
+    template = sub(template, r'<p class="scope-note">[^<]*?Dead tunes\.', f'<p class="scope-note">{len(songs)} Dead tunes.')
     if not re.search(r'<section class="song-detail" id="detail" aria-live="polite">.*?</section></div>', template, re.S):
         raise SystemExit('template: #detail section not found')
 

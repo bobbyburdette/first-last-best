@@ -447,7 +447,7 @@
     "count": 7,
     "first": {
       "date": "1988-06-23",
-      "venue": "Alpine Valley Music Theater - East Troy, WI",
+      "venue": "Alpine Valley Music Theatre - East Troy, WI",
       "source": "https://www.setlists.net/?show_id=1811",
       "audio": "https://archive.org/download/gd88-06-23.dsbd.terrapin-flyer.13051.sbeok.shnf/gd88-6-23d1t10.mp3",
       "track": "Believe It Or Not",
@@ -455,7 +455,9 @@
       "combined": false,
       "identifier": "gd88-06-23.dsbd.terrapin-flyer.13051.sbeok.shnf",
       "recording": "https://archive.org/details/gd88-06-23.dsbd.terrapin-flyer.13051.sbeok.shnf",
-      "showId": "gd-1988-06-23"
+      "showId": "gd-1988-06-23",
+      "venueName": "Alpine Valley Music Theatre",
+      "city": "East Troy, WI"
     },
     "last": {
       "date": "1990-03-22",
@@ -1003,7 +1005,7 @@
     },
     "best": {
       "date": "1989-07-07",
-      "venue": "JFK Stadium Philadelphia, PA",
+      "venue": "John F Kennedy Stadium - Philadelphia, PA",
       "source": "https://headyversion.com/song/34/grateful-dead/box-of-rain/",
       "sourceType": "headyversion",
       "votes": 70,
@@ -1018,7 +1020,7 @@
       "combined": false,
       "identifier": "gd1989-07-07.fob.clugston.10925.sbeok.shnf",
       "recording": "https://archive.org/details/gd1989-07-07.fob.clugston.10925.sbeok.shnf",
-      "venueName": "JFK Stadium",
+      "venueName": "John F Kennedy Stadium",
       "city": "Philadelphia, PA",
       "showId": "gd-1989-07-07",
       "runnersUp": [
@@ -1078,7 +1080,7 @@
     },
     "last": {
       "date": "1995-06-25",
-      "venue": "Robert F. Kennedy Stadium - Washington DC, DC",
+      "venue": "Robert F. Kennedy Stadium - Washington, DC",
       "source": "https://www.setlists.net/?show_id=2340",
       "audio": "https://archive.org/download/gd1995-06-25.147721.sbd.spd-cor.sbeok.t-flac16/gd95-06-25d3t06.mp3",
       "track": "Brokedown Palace",
@@ -1088,7 +1090,9 @@
       "recording": "https://archive.org/details/gd1995-06-25.147721.sbd.spd-cor.sbeok.t-flac16",
       "rating": 4.5,
       "reviews": 4,
-      "showId": "gd-1995-06-25"
+      "showId": "gd-1995-06-25",
+      "venueName": "Robert F. Kennedy Stadium",
+      "city": "Washington, DC"
     },
     "best": {
       "date": "1972-09-27",
@@ -1373,7 +1377,7 @@
     },
     "best": {
       "date": "1977-10-02",
-      "venue": "Paramount Theatre Portland, OR",
+      "venue": "Paramount Theater - Portland, OR",
       "source": "https://headyversion.com/song/45/grateful-dead/casey-jones/",
       "sourceType": "headyversion",
       "votes": 82,
@@ -1388,7 +1392,7 @@
       "combined": false,
       "identifier": "gd77-10-02.sbd.unknown.278.sbeok.shnf",
       "recording": "https://archive.org/details/gd77-10-02.sbd.unknown.278.sbeok.shnf",
-      "venueName": "Paramount Theatre",
+      "venueName": "Paramount Theater",
       "city": "Portland, OR",
       "showId": "gd-1977-10-02",
       "runnersUp": [
@@ -1547,7 +1551,7 @@
     },
     "best": {
       "date": "1969-04-26",
-      "venue": "The Electric Theatre Chicago, IL",
+      "venue": "Electric Theater - Chicago, IL",
       "source": "https://headyversion.com/song/51/grateful-dead/china-cat-sunflower/",
       "sourceType": "headyversion",
       "votes": 28,
@@ -1568,7 +1572,7 @@
       "combined": true,
       "identifier": "gd1969-04-26.sbd.miller.97393.sbeok.flac16",
       "recording": "https://archive.org/details/gd1969-04-26.sbd.miller.97393.sbeok.flac16",
-      "venueName": "The Electric Theatre",
+      "venueName": "Electric Theater",
       "city": "Chicago, IL",
       "showId": "gd-1969-04-26",
       "runnersUp": [
@@ -1741,7 +1745,7 @@
     },
     "best": {
       "date": "1977-05-19",
-      "venue": "Fox Theatre Atlanta, GA",
+      "venue": "Fox Theater - Atlanta, GA",
       "source": "https://headyversion.com/song/52/grateful-dead/china-doll/",
       "sourceType": "headyversion",
       "votes": 77,
@@ -1756,7 +1760,7 @@
       "combined": false,
       "identifier": "gd77-05-19.sbd.direwolf.3120.sbeok.shnf",
       "recording": "https://archive.org/details/gd77-05-19.sbd.direwolf.3120.sbeok.shnf",
-      "venueName": "Fox Theatre",
+      "venueName": "Fox Theater",
       "city": "Atlanta, GA",
       "showId": "gd-1977-05-19",
       "runnersUp": [
@@ -2200,7 +2204,7 @@
     },
     "best": {
       "date": "1972-04-08",
-      "venue": "Wembley Empire Pool London,",
+      "venue": "Wembley Empire Pool - London, England",
       "source": "https://headyversion.com/song/63/grateful-dead/cumberland-blues/",
       "sourceType": "headyversion",
       "votes": 122,
@@ -2216,7 +2220,7 @@
       "identifier": "gd1972-04-08.sbd.miller.83714.sbeok.flac16",
       "recording": "https://archive.org/details/gd1972-04-08.sbd.miller.83714.sbeok.flac16",
       "venueName": "Wembley Empire Pool",
-      "city": "London",
+      "city": "London, England",
       "showId": "gd-1972-04-08",
       "runnersUp": [
         {
@@ -2451,7 +2455,7 @@
     },
     "last": {
       "date": "1995-06-24",
-      "venue": "Robert F. Kennedy Stadium - Washington DC, DC",
+      "venue": "Robert F. Kennedy Stadium - Washington, DC",
       "source": "https://www.setlists.net/?show_id=2339",
       "audio": "https://archive.org/download/gd95-06-24.naks.12271.sbeok.shnf/gd95-06-24d3t03.mp3",
       "track": "The Days Between",
@@ -2461,7 +2465,9 @@
       "recording": "https://archive.org/details/gd95-06-24.naks.12271.sbeok.shnf",
       "rating": 3.33,
       "reviews": 33,
-      "showId": "gd-1995-06-24"
+      "showId": "gd-1995-06-24",
+      "venueName": "Robert F. Kennedy Stadium",
+      "city": "Washington, DC"
     },
     "best": {
       "date": "1994-12-11",
@@ -2994,7 +3000,7 @@
     },
     "best": {
       "date": "1970-06-24",
-      "venue": "Capitol Theatre Port Chester, NY",
+      "venue": "Capitol Theater - Port Chester, NY",
       "source": "https://headyversion.com/song/84/grateful-dead/easy-wind/",
       "sourceType": "headyversion",
       "votes": 58,
@@ -3009,7 +3015,7 @@
       "combined": false,
       "identifier": "gd_nrps70-06-24.aud.pcrp5.23062.sbeok.flacf",
       "recording": "https://archive.org/details/gd_nrps70-06-24.aud.pcrp5.23062.sbeok.flacf",
-      "venueName": "Capitol Theatre",
+      "venueName": "Capitol Theater",
       "city": "Port Chester, NY",
       "showId": "gd-1970-06-24",
       "runnersUp": [
@@ -3607,7 +3613,7 @@
     },
     "last": {
       "date": "1995-06-24",
-      "venue": "Robert F. Kennedy Stadium - Washington DC, DC",
+      "venue": "Robert F. Kennedy Stadium - Washington, DC",
       "source": "https://www.setlists.net/?show_id=2339",
       "audio": "https://archive.org/download/gd1995-06-24.schoeps.unknown.timw.8760.shnf/gd95-06-24d1t05.mp3",
       "track": "Friend Of The Devil",
@@ -3615,7 +3621,9 @@
       "combined": false,
       "identifier": "gd1995-06-24.schoeps.unknown.timw.8760.shnf",
       "recording": "https://archive.org/details/gd1995-06-24.schoeps.unknown.timw.8760.shnf",
-      "showId": "gd-1995-06-24"
+      "showId": "gd-1995-06-24",
+      "venueName": "Robert F. Kennedy Stadium",
+      "city": "Washington, DC"
     },
     "best": {
       "date": "1970-05-02",
@@ -4031,7 +4039,7 @@
     "count": 216,
     "first": {
       "date": "1983-05-13",
-      "venue": "Greek Theater, University Of California - Berkeley, CA",
+      "venue": "Greek Theatre, U. Of California - Berkeley, CA",
       "source": "https://www.setlists.net/?show_id=1464",
       "audio": "https://archive.org/download/gd1983-05-13.fob.sonyecm220t.keshavan.miller.fix.94514.sbeok.flac16/gd83-05-13d1t05.mp3",
       "track": "Hell In A Bucket",
@@ -4039,7 +4047,9 @@
       "combined": false,
       "identifier": "gd1983-05-13.fob.sonyecm220t.keshavan.miller.fix.94514.sbeok.flac16",
       "recording": "https://archive.org/details/gd1983-05-13.fob.sonyecm220t.keshavan.miller.fix.94514.sbeok.flac16",
-      "showId": "gd-1983-05-13"
+      "showId": "gd-1983-05-13",
+      "venueName": "Greek Theatre, U. Of California",
+      "city": "Berkeley, CA"
     },
     "last": {
       "date": "1995-06-30",
@@ -4606,7 +4616,7 @@
     "count": 270,
     "first": {
       "date": "1978-08-30",
-      "venue": "Red Rocks Amphitheater - Morrison, CO",
+      "venue": "Red Rocks Amphitheatre - Morrison, CO",
       "source": "https://www.setlists.net/?show_id=1100",
       "audio": "https://archive.org/download/gd78-08-30.set2-sbd.barbella.8038.sbeok.shnf/gd78-08-30s2d1t02.mp3",
       "track": "I Need A Miracle",
@@ -4614,7 +4624,9 @@
       "combined": false,
       "identifier": "gd78-08-30.set2-sbd.barbella.8038.sbeok.shnf",
       "recording": "https://archive.org/details/gd78-08-30.set2-sbd.barbella.8038.sbeok.shnf",
-      "showId": "gd-1978-08-30"
+      "showId": "gd-1978-08-30",
+      "venueName": "Red Rocks Amphitheatre",
+      "city": "Morrison, CO"
     },
     "last": {
       "date": "1995-06-30",
@@ -4719,7 +4731,7 @@
     },
     "best": {
       "date": "1972-04-14",
-      "venue": "Tivolis Koncertsal Copenhagen, DN",
+      "venue": "Tivolis Koncertsal - Copenhagen, Denmark",
       "source": "https://headyversion.com/song/126/grateful-dead/hurts-me-too/",
       "sourceType": "headyversion",
       "votes": 40,
@@ -4735,7 +4747,7 @@
       "identifier": "gd1972-04-14.sbd.miller.34552.sbeok.flac16",
       "recording": "https://archive.org/details/gd1972-04-14.sbd.miller.34552.sbeok.flac16",
       "venueName": "Tivolis Koncertsal",
-      "city": "Copenhagen, DN",
+      "city": "Copenhagen, Denmark",
       "showId": "gd-1972-04-14",
       "runnersUp": [
         {
@@ -5070,7 +5082,7 @@
     },
     "best": {
       "date": "1972-04-08",
-      "venue": "Wembley Empire Pool London,",
+      "venue": "Wembley Empire Pool - London, England",
       "source": "https://headyversion.com/song/162/grateful-dead/looks-like-rain/",
       "sourceType": "headyversion",
       "votes": 104,
@@ -5086,7 +5098,7 @@
       "identifier": "gd1972-04-08.sbd.miller.83714.sbeok.flac16",
       "recording": "https://archive.org/details/gd1972-04-08.sbd.miller.83714.sbeok.flac16",
       "venueName": "Wembley Empire Pool",
-      "city": "London",
+      "city": "London, England",
       "showId": "gd-1972-04-08",
       "runnersUp": [
         {
@@ -5433,7 +5445,7 @@
     },
     "last": {
       "date": "1995-06-25",
-      "venue": "Robert F. Kennedy Stadium - Washington DC, DC",
+      "venue": "Robert F. Kennedy Stadium - Washington, DC",
       "source": "https://www.setlists.net/?show_id=2340",
       "audio": "https://archive.org/download/gd1995-06-25.147721.sbd.spd-cor.sbeok.t-flac16/gd95-06-25d1t04.mp3",
       "track": "Mama Tried >",
@@ -5443,7 +5455,9 @@
       "recording": "https://archive.org/details/gd1995-06-25.147721.sbd.spd-cor.sbeok.t-flac16",
       "rating": 4.5,
       "reviews": 4,
-      "showId": "gd-1995-06-25"
+      "showId": "gd-1995-06-25",
+      "venueName": "Robert F. Kennedy Stadium",
+      "city": "Washington, DC"
     },
     "best": {
       "date": "1977-05-08",
@@ -5507,7 +5521,7 @@
     "count": 607,
     "first": {
       "date": "1966-11-29",
-      "venue": "The Matrix - San Francisco, CA",
+      "venue": "Matrix - San Francisco, CA",
       "source": "https://www.setlists.net/?show_id=0108",
       "audio": "https://archive.org/download/gd1966-11-29.sbd.graham-perlstein.106497.flac16/gd66-11-29.d1t01.mp3",
       "track": "Me And My Uncle",
@@ -5515,7 +5529,9 @@
       "combined": false,
       "identifier": "gd1966-11-29.sbd.graham-perlstein.106497.flac16",
       "recording": "https://archive.org/details/gd1966-11-29.sbd.graham-perlstein.106497.flac16",
-      "showId": "gd-1966-11-29"
+      "showId": "gd-1966-11-29",
+      "venueName": "Matrix",
+      "city": "San Francisco, CA"
     },
     "last": {
       "date": "1995-07-06",
@@ -6143,7 +6159,7 @@
     },
     "best": {
       "date": "1972-04-08",
-      "venue": "Wembley Empire Pool London,",
+      "venue": "Wembley Empire Pool - London, England",
       "source": "https://headyversion.com/song/202/grateful-dead/one-more-saturday-night/",
       "sourceType": "headyversion",
       "votes": 57,
@@ -6159,7 +6175,7 @@
       "identifier": "gd1972-04-08.sbd.miller.83714.sbeok.flac16",
       "recording": "https://archive.org/details/gd1972-04-08.sbd.miller.83714.sbeok.flac16",
       "venueName": "Wembley Empire Pool",
-      "city": "London",
+      "city": "London, England",
       "showId": "gd-1972-04-08",
       "runnersUp": [
         {
@@ -6418,7 +6434,7 @@
     },
     "best": {
       "date": "1989-07-07",
-      "venue": "JFK Stadium Philadelphia, PA",
+      "venue": "John F Kennedy Stadium - Philadelphia, PA",
       "source": "https://headyversion.com/song/216/grateful-dead/ramble-on-rose/",
       "sourceType": "headyversion",
       "votes": 90,
@@ -6433,7 +6449,7 @@
       "combined": false,
       "identifier": "gd89-07-07.aud.wiley.7855.sbeok.shnf",
       "recording": "https://archive.org/details/gd89-07-07.aud.wiley.7855.sbeok.shnf",
-      "venueName": "JFK Stadium",
+      "venueName": "John F Kennedy Stadium",
       "city": "Philadelphia, PA",
       "showId": "gd-1989-07-07",
       "runnersUp": [
@@ -6991,8 +7007,8 @@
     },
     "best": {
       "date": "1977-05-08",
-      "venueName": "Barton Hall, Cornell University",
-      "venue": "Barton Hall, Cornell University - Ithaca, NY",
+      "venueName": "Barton Hall - Cornell University",
+      "venue": "Barton Hall - Cornell University - Ithaca, NY",
       "city": "Ithaca, NY",
       "source": "https://headyversion.com/song/315/grateful-dead/scarlet-begonias-fire-on-the-mountain/",
       "sourceType": "headyversion",
@@ -7021,7 +7037,7 @@
     "count": 163,
     "first": {
       "date": "1978-08-31",
-      "venue": "Red Rocks Amphitheater - Morrison, CO",
+      "venue": "Red Rocks Amphitheatre - Morrison, CO",
       "source": "https://www.setlists.net/?show_id=1101",
       "audio": "https://archive.org/download/gd1978-08-31.sbd.miller.125882.flac16/gd78-08-31d2t01.mp3",
       "track": "Shakedown Street ->",
@@ -7031,7 +7047,9 @@
       "recording": "https://archive.org/details/gd1978-08-31.sbd.miller.125882.flac16",
       "rating": 4.25,
       "reviews": 5,
-      "showId": "gd-1978-08-31"
+      "showId": "gd-1978-08-31",
+      "venueName": "Red Rocks Amphitheatre",
+      "city": "Morrison, CO"
     },
     "last": {
       "date": "1995-07-09",
@@ -7124,7 +7142,7 @@
     },
     "last": {
       "date": "1995-06-25",
-      "venue": "Robert F. Kennedy Stadium - Washington DC, DC",
+      "venue": "Robert F. Kennedy Stadium - Washington, DC",
       "source": "https://www.setlists.net/?show_id=2340",
       "audio": "https://archive.org/download/gd1995-06-25.147721.sbd.spd-cor.sbeok.t-flac16/gd95-06-25d2t04.mp3",
       "track": "Ship of Fools",
@@ -7134,7 +7152,9 @@
       "recording": "https://archive.org/details/gd1995-06-25.147721.sbd.spd-cor.sbeok.t-flac16",
       "rating": 4.5,
       "reviews": 4,
-      "showId": "gd-1995-06-25"
+      "showId": "gd-1995-06-25",
+      "venueName": "Robert F. Kennedy Stadium",
+      "city": "Washington, DC"
     },
     "best": {
       "date": "1974-06-23",
@@ -7309,7 +7329,7 @@
     },
     "last": {
       "date": "1983-10-31",
-      "venue": "Marin County Veteran's Auditorium - San Rafael, CA",
+      "venue": "Marin County Veterans Auditorium - San Rafael, CA",
       "source": "https://www.setlists.net/?show_id=1506",
       "audio": "https://archive.org/download/gd83-10-31.horvath-nak.ladner.19894.sbeok.shnf/gd83-10-31d3t01.mp3",
       "track": "Saint Stephen",
@@ -7317,7 +7337,9 @@
       "combined": false,
       "identifier": "gd83-10-31.horvath-nak.ladner.19894.sbeok.shnf",
       "recording": "https://archive.org/details/gd83-10-31.horvath-nak.ladner.19894.sbeok.shnf",
-      "showId": "gd-1983-10-31"
+      "showId": "gd-1983-10-31",
+      "venueName": "Marin County Veterans Auditorium",
+      "city": "San Rafael, CA"
     },
     "best": {
       "date": "1978-01-22",
@@ -7410,7 +7432,7 @@
     },
     "best": {
       "date": "1993-08-21",
-      "venue": "Autzen Stadium - University of Oregon Eugene, OR",
+      "venue": "Autzen Stadium, U. of Oregon - Eugene, OR",
       "source": "https://headyversion.com/song/317/grateful-dead/standing-on-the-moon/",
       "sourceType": "headyversion",
       "votes": 76,
@@ -7425,7 +7447,7 @@
       "combined": false,
       "identifier": "gd93-08-21.sbd.nawrocki.15035.sbeok.shnf",
       "recording": "https://archive.org/details/gd93-08-21.sbd.nawrocki.15035.sbeok.shnf",
-      "venueName": "Autzen Stadium - University of Oregon",
+      "venueName": "Autzen Stadium, U. of Oregon",
       "city": "Eugene, OR",
       "showId": "gd-1993-08-21",
       "runnersUp": [
@@ -7761,7 +7783,7 @@
     },
     "best": {
       "date": "1972-05-03",
-      "venue": "Olympia Theater Paris,",
+      "venue": "Olympia Theater - Paris, France",
       "source": "https://headyversion.com/song/259/grateful-dead/tennessee-jed/",
       "sourceType": "headyversion",
       "votes": 77,
@@ -7777,7 +7799,7 @@
       "identifier": "gd72-05-03.sbd.masse.142.sbeok.shnf",
       "recording": "https://archive.org/details/gd72-05-03.sbd.masse.142.sbeok.shnf",
       "venueName": "Olympia Theater",
-      "city": "Paris",
+      "city": "Paris, France",
       "showId": "gd-1972-05-03",
       "runnersUp": [
         {
@@ -8528,7 +8550,7 @@
     "count": 64,
     "first": {
       "date": "1970-07-30",
-      "venue": "The Matrix - San Francisco, CA",
+      "venue": "Matrix - San Francisco, CA",
       "source": "https://www.setlists.net/?show_id=0614",
       "audio": "https://archive.org/download/gd70-07-30.sbd.cotsman.17077.sbeok.shnf/gd70-07-30d1t01.mp3",
       "track": "To Lay Me Down",
@@ -8545,7 +8567,9 @@
         "source": "JerryBase",
         "url": "https://jerrybase.com/events/19700728-01",
         "note": "No tape survives."
-      }
+      },
+      "venueName": "Matrix",
+      "city": "San Francisco, CA"
     },
     "last": {
       "date": "1992-06-28",
@@ -8652,7 +8676,7 @@
     },
     "best": {
       "date": "1987-03-27",
-      "venue": "Civic Center Hartford, CT",
+      "venue": "Hartford Civic Center - Hartford, CT",
       "source": "https://headyversion.com/song/272/grateful-dead/touch-of-grey/",
       "sourceType": "headyversion",
       "votes": 59,
@@ -8667,7 +8691,7 @@
       "combined": false,
       "identifier": "gd1987-03-27.140871.UltraMatrix.sbd.cm.miller.flac1644",
       "recording": "https://archive.org/details/gd1987-03-27.140871.UltraMatrix.sbd.cm.miller.flac1644",
-      "venueName": "Civic Center",
+      "venueName": "Hartford Civic Center",
       "city": "Hartford, CT",
       "showId": "gd-1987-03-27",
       "runnersUp": [
@@ -8926,7 +8950,7 @@
     },
     "best": {
       "date": "1978-04-12",
-      "venue": "Cameron Indoor Stadium Durham, NC",
+      "venue": "Cameron Indoor Stadium, Duke U - Durham, NC",
       "source": "https://headyversion.com/song/277/grateful-dead/us-blues-wave-that-flag/",
       "sourceType": "headyversion",
       "votes": 95,
@@ -8941,7 +8965,7 @@
       "combined": false,
       "identifier": "gd78-04-12.sbd.ashley-bertha.14085.sbeok.shnf",
       "recording": "https://archive.org/details/gd78-04-12.sbd.ashley-bertha.14085.sbeok.shnf",
-      "venueName": "Cameron Indoor Stadium",
+      "venueName": "Cameron Indoor Stadium, Duke U",
       "city": "Durham, NC",
       "showId": "gd-1978-04-12",
       "runnersUp": [
@@ -9448,7 +9472,7 @@
     },
     "last": {
       "date": "1995-06-25",
-      "venue": "Robert F. Kennedy Stadium - Washington DC, DC",
+      "venue": "Robert F. Kennedy Stadium - Washington, DC",
       "source": "https://www.setlists.net/?show_id=2340",
       "audio": "https://archive.org/download/gd1995-06-25.147721.sbd.spd-cor.sbeok.t-flac16/gd95-06-25d3t04.mp3",
       "track": "Wharf Rat >",
@@ -9458,7 +9482,9 @@
       "recording": "https://archive.org/details/gd1995-06-25.147721.sbd.spd-cor.sbeok.t-flac16",
       "rating": 4.5,
       "reviews": 4,
-      "showId": "gd-1995-06-25"
+      "showId": "gd-1995-06-25",
+      "venueName": "Robert F. Kennedy Stadium",
+      "city": "Washington, DC"
     },
     "best": {
       "date": "1977-10-07",
@@ -9535,7 +9561,7 @@
     },
     "last": {
       "date": "1995-06-25",
-      "venue": "Robert F. Kennedy Stadium - Washington DC, DC",
+      "venue": "Robert F. Kennedy Stadium - Washington, DC",
       "source": "https://www.setlists.net/?show_id=2340",
       "audio": "https://archive.org/download/gd1995-06-25.147721.sbd.spd-cor.sbeok.t-flac16/gd95-06-25d1t05.mp3",
       "track": "Mexicali Blues",
@@ -9545,7 +9571,9 @@
       "recording": "https://archive.org/details/gd1995-06-25.147721.sbd.spd-cor.sbeok.t-flac16",
       "rating": 4.5,
       "reviews": 4,
-      "showId": "gd-1995-06-25"
+      "showId": "gd-1995-06-25",
+      "venueName": "Robert F. Kennedy Stadium",
+      "city": "Washington, DC"
     },
     "best": {
       "date": "1972-08-27",
@@ -9880,7 +9908,7 @@
     "count": 118,
     "first": {
       "date": "1977-05-13",
-      "venue": "Auditorium Theater - Chicago, IL",
+      "venue": "Auditorium Theatre - Chicago, IL",
       "source": "https://www.setlists.net/?show_id=1013",
       "audio": "https://archive.org/download/gd77-05-13.sbd.miller.9393.sbeok.shnf/gd1977-05-13d1t09.mp3",
       "track": "Jack-A-Roe",
@@ -9890,11 +9918,13 @@
       "recording": "https://archive.org/details/gd77-05-13.sbd.miller.9393.sbeok.shnf",
       "rating": 4.69,
       "reviews": 61,
-      "showId": "gd-1977-05-13"
+      "showId": "gd-1977-05-13",
+      "venueName": "Auditorium Theatre",
+      "city": "Chicago, IL"
     },
     "last": {
       "date": "1995-06-25",
-      "venue": "Robert F. Kennedy Stadium - Washington DC, DC",
+      "venue": "Robert F. Kennedy Stadium - Washington, DC",
       "source": "https://www.setlists.net/?show_id=2340",
       "audio": "https://archive.org/download/gd1995-06-25.147721.sbd.spd-cor.sbeok.t-flac16/gd95-06-25d1t03.mp3",
       "track": "Jack-A-Roe",
@@ -9904,7 +9934,9 @@
       "recording": "https://archive.org/details/gd1995-06-25.147721.sbd.spd-cor.sbeok.t-flac16",
       "rating": 4.5,
       "reviews": 4,
-      "showId": "gd-1995-06-25"
+      "showId": "gd-1995-06-25",
+      "venueName": "Robert F. Kennedy Stadium",
+      "city": "Washington, DC"
     },
     "best": {
       "date": "1977-05-17",
@@ -9969,7 +10001,7 @@
     "count": 172,
     "first": {
       "date": "1969-09-07",
-      "venue": "Family Dog at The Great Highway - San Francisco, CA",
+      "venue": "Family Dog at the Great Highway - San Francisco, CA",
       "source": "https://www.setlists.net/?show_id=0485",
       "audio": "https://archive.org/download/gd69-09-07.sbd.dfinney.5808.sbeok.shnf/GDJA69-09-07T06.mp3",
       "track": "Big Railroad Blues",
@@ -9979,7 +10011,9 @@
       "recording": "https://archive.org/details/gd69-09-07.sbd.dfinney.5808.sbeok.shnf",
       "rating": 3.52,
       "reviews": 24,
-      "showId": "gd-1969-09-07"
+      "showId": "gd-1969-09-07",
+      "venueName": "Family Dog at the Great Highway",
+      "city": "San Francisco, CA"
     },
     "last": {
       "date": "1995-06-28",
@@ -10613,7 +10647,7 @@
     },
     "last": {
       "date": "1976-06-29",
-      "venue": "Auditorium Theater - Chicago, IL",
+      "venue": "Auditorium Theatre - Chicago, IL",
       "source": "https://www.setlists.net/?show_id=0969",
       "audio": "https://archive.org/download/gd76-06-29.sbd.bertha.31144.sbeok.flacf/gd1976-06-29d1t06.mp3",
       "track": "Mission In The Rain",
@@ -10621,7 +10655,9 @@
       "combined": false,
       "identifier": "gd76-06-29.sbd.bertha.31144.sbeok.flacf",
       "recording": "https://archive.org/details/gd76-06-29.sbd.bertha.31144.sbeok.flacf",
-      "showId": "gd-1976-06-29"
+      "showId": "gd-1976-06-29",
+      "venueName": "Auditorium Theatre",
+      "city": "Chicago, IL"
     },
     "best": {
       "date": "1976-06-12",
@@ -11051,7 +11087,7 @@
     "count": 48,
     "first": {
       "date": "1966-12-01",
-      "venue": "The Matrix - San Francisco, CA",
+      "venue": "Matrix - San Francisco, CA",
       "source": "https://www.setlists.net/?show_id=0110",
       "audio": "https://archive.org/download/gd1966-12-01.sbd.32800.shnf/gd1966-12-01d3t01.mp3",
       "track": "Deep Elem Blues",
@@ -11061,7 +11097,9 @@
       "recording": "https://archive.org/details/gd1966-12-01.sbd.32800.shnf",
       "rating": 4.83,
       "reviews": 9,
-      "showId": "gd-1966-12-01"
+      "showId": "gd-1966-12-01",
+      "venueName": "Matrix",
+      "city": "San Francisco, CA"
     },
     "last": {
       "date": "1983-09-24",
@@ -11140,7 +11178,7 @@
     "count": 146,
     "first": {
       "date": "1978-08-30",
-      "venue": "Red Rocks Amphitheater - Morrison, CO",
+      "venue": "Red Rocks Amphitheatre - Morrison, CO",
       "source": "https://www.setlists.net/?show_id=1100",
       "audio": "https://archive.org/download/gd1978-08-30.145136.sony.ecm270.nak301.severson.miller.clugston.flac2496/gd78-08-30%20s1t06%20Stagger%20Lee.mp3",
       "track": "Stagger Lee",
@@ -11148,7 +11186,9 @@
       "combined": false,
       "identifier": "gd1978-08-30.145136.sony.ecm270.nak301.severson.miller.clugston.flac2496",
       "recording": "https://archive.org/details/gd1978-08-30.145136.sony.ecm270.nak301.severson.miller.clugston.flac2496",
-      "showId": "gd-1978-08-30"
+      "showId": "gd-1978-08-30",
+      "venueName": "Red Rocks Amphitheatre",
+      "city": "Morrison, CO"
     },
     "last": {
       "date": "1995-06-18",
@@ -11680,7 +11720,7 @@
     "count": 87,
     "first": {
       "date": "1988-06-19",
-      "venue": "Alpine Valley Music Theater - East Troy, WI",
+      "venue": "Alpine Valley Music Theatre - East Troy, WI",
       "source": "https://www.setlists.net/?show_id=1808",
       "audio": "https://archive.org/download/gd1988-06-19.sbd.miller.95920.sbeok.flac16/gd88-06-19d2t01.mp3",
       "track": "Foolish Heart",
@@ -11690,7 +11730,9 @@
       "recording": "https://archive.org/details/gd1988-06-19.sbd.miller.95920.sbeok.flac16",
       "rating": 4.0,
       "reviews": 10,
-      "showId": "gd-1988-06-19"
+      "showId": "gd-1988-06-19",
+      "venueName": "Alpine Valley Music Theatre",
+      "city": "East Troy, WI"
     },
     "last": {
       "date": "1995-06-27",
@@ -11769,7 +11811,7 @@
     "count": 177,
     "first": {
       "date": "1969-09-06",
-      "venue": "Family Dog at The Great Highway - San Francisco, CA",
+      "venue": "Family Dog at the Great Highway - San Francisco, CA",
       "source": "https://www.setlists.net/?show_id=0484",
       "audio": "https://archive.org/download/gd1969-09-06.134413.sbd.samaratino.droncit.flac16/gd69-09-06.sbd.Samaratino.droncit.t006.mp3",
       "track": "It's All Over Now",
@@ -11779,7 +11821,9 @@
       "recording": "https://archive.org/details/gd1969-09-06.134413.sbd.samaratino.droncit.flac16",
       "rating": 4,
       "reviews": 4,
-      "showId": "gd-1969-09-06"
+      "showId": "gd-1969-09-06",
+      "venueName": "Family Dog at the Great Highway",
+      "city": "San Francisco, CA"
     },
     "last": {
       "date": "1995-07-02",
@@ -12144,7 +12188,7 @@
     },
     "last": {
       "date": "1972-05-23",
-      "venue": "Strand Lyceum - London, England",
+      "venue": "The Strand Lyceum - London, England",
       "source": "https://jerrybase.com/events/19720523-01",
       "sourceLabel": "Setlist",
       "audio": "https://archive.org/download/gd1972-05-23.sbd.jackson.smith-GEMS.97816.flac16/gd1972-05-23.GEMS.d2t03.mp3",
@@ -12160,12 +12204,14 @@
         "source": "The SetList Program",
         "url": "https://www.setlists.net/?show_id=0782",
         "note": "No tape survives."
-      }
+      },
+      "venueName": "The Strand Lyceum",
+      "city": "London, England"
     },
     "best": {
       "date": "1971-10-21",
-      "venueName": "Auditorium Theater",
-      "venue": "Auditorium Theater - Chicago, IL",
+      "venueName": "Auditorium Theatre",
+      "venue": "Auditorium Theatre - Chicago, IL",
       "city": "Chicago, IL",
       "source": "https://headyversion.com/song/246/grateful-dead/sitting-on-top-of-the-world/",
       "sourceType": "headyversion",
@@ -12714,7 +12760,7 @@
     },
     "last": {
       "date": "1995-04-02",
-      "venue": "The Pyramid - Memphis, TN",
+      "venue": "Pyramid Arena - Memphis, TN",
       "source": "https://www.setlists.net/?show_id=2319",
       "audio": "https://archive.org/download/gd1995-04-02.sbd.unknown.5226.shnf/gd95-04-02d1t04.mp3",
       "track": "Stuck Inside of Mobile(with the Memphis Blues Again)",
@@ -12724,7 +12770,9 @@
       "recording": "https://archive.org/details/gd1995-04-02.sbd.unknown.5226.shnf",
       "rating": 5,
       "reviews": 1,
-      "showId": "gd-1995-04-02"
+      "showId": "gd-1995-04-02",
+      "venueName": "Pyramid Arena",
+      "city": "Memphis, TN"
     },
     "best": {
       "date": "1989-07-07",
@@ -12907,8 +12955,8 @@
     },
     "best": {
       "date": "1978-07-08",
-      "venueName": "Red Rocks Amphitheater",
-      "venue": "Red Rocks Amphitheater - Morrison, CO",
+      "venueName": "Red Rocks Amphitheatre",
+      "venue": "Red Rocks Amphitheatre - Morrison, CO",
       "city": "Morrison, CO",
       "source": "https://headyversion.com/song/292/grateful-dead/werewolves-of-london/",
       "sourceType": "headyversion",
@@ -13519,14 +13567,16 @@
     "count": 23,
     "first": {
       "date": "1988-06-20",
-      "venue": "Alpine Valley Music Theater - East Troy, WI",
+      "venue": "Alpine Valley Music Theatre - East Troy, WI",
       "source": "https://www.setlists.net/?show_id=1809",
       "audio": "https://archive.org/download/gd88-06-20.sennheiser.ladner.17269.sbeok.shnf/gd1988-06-20d1t11.mp3",
       "track": "Blow Away >",
       "duration": "06:25",
       "combined": true,
       "identifier": "gd88-06-20.sennheiser.ladner.17269.sbeok.shnf",
-      "recording": "https://archive.org/details/gd88-06-20.sennheiser.ladner.17269.sbeok.shnf"
+      "recording": "https://archive.org/details/gd88-06-20.sennheiser.ladner.17269.sbeok.shnf",
+      "venueName": "Alpine Valley Music Theatre",
+      "city": "East Troy, WI"
     },
     "last": {
       "date": "1990-07-16",
@@ -13541,7 +13591,7 @@
     },
     "best": {
       "date": "1989-07-07",
-      "venue": "John F. Kennedy Stadium - Philadelphia, PA",
+      "venue": "John F Kennedy Stadium - Philadelphia, PA",
       "source": "https://headyversion.com/song/319/grateful-dead/blow-away/",
       "sourceType": "headyversion",
       "votes": 116,
@@ -13556,7 +13606,7 @@
       "combined": false,
       "identifier": "gd89-07-07.aud.wiley.7855.sbeok.shnf",
       "recording": "https://archive.org/details/gd89-07-07.aud.wiley.7855.sbeok.shnf",
-      "venueName": "JFK Stadium",
+      "venueName": "John F Kennedy Stadium",
       "city": "Philadelphia, PA",
       "runnersUp": [
         {
@@ -14062,7 +14112,7 @@
     "count": 124,
     "first": {
       "date": "1987-06-20",
-      "venue": "Greek Theater, University Of California - Berkeley, CA",
+      "venue": "Greek Theatre, U. Of California - Berkeley, CA",
       "source": "https://www.setlists.net/?show_id=1725",
       "audio": "https://archive.org/download/gd1987-06-20.sbd.walker-scotton.miller.83766.sbeok.flac16/gd87-06-20d2t06.mp3",
       "track": "All Along The Watchtower ->",
@@ -14072,7 +14122,9 @@
       "recording": "https://archive.org/details/gd1987-06-20.sbd.walker-scotton.miller.83766.sbeok.flac16",
       "rating": 4.43,
       "reviews": 8,
-      "showId": "gd-1987-06-20"
+      "showId": "gd-1987-06-20",
+      "venueName": "Greek Theatre, U. Of California",
+      "city": "Berkeley, CA"
     },
     "last": {
       "date": "1995-06-22",
@@ -14421,7 +14473,7 @@
     },
     "last": {
       "date": "1995-06-25",
-      "venue": "Robert F. Kennedy Stadium - Washington DC, DC",
+      "venue": "Robert F. Kennedy Stadium - Washington, DC",
       "source": "https://www.setlists.net/?show_id=2340",
       "audio": "https://archive.org/download/gd1995-06-25.147721.sbd.spd-cor.sbeok.t-flac16/gd95-06-25d1t07.mp3",
       "track": "Picasso Moon",
@@ -14429,7 +14481,9 @@
       "combined": false,
       "identifier": "gd1995-06-25.147721.sbd.spd-cor.sbeok.t-flac16",
       "recording": "https://archive.org/details/gd1995-06-25.147721.sbd.spd-cor.sbeok.t-flac16",
-      "showId": "gd-1995-06-25"
+      "showId": "gd-1995-06-25",
+      "venueName": "Robert F. Kennedy Stadium",
+      "city": "Washington, DC"
     },
     "best": {
       "date": "1989-10-16",
@@ -14607,7 +14661,7 @@
     },
     "best": {
       "date": "1989-07-12",
-      "venue": "Robert F. Kennedy Stadium - Washington DC, DC",
+      "venue": "Robert F. Kennedy Stadium - Washington, DC",
       "source": "https://headyversion.com/song/91/grateful-dead/far-from-me/",
       "sourceType": "headyversion",
       "votes": 20,
@@ -14622,7 +14676,7 @@
       "identifier": "gd1989-07-12.140351.sbd.miller.flac2496",
       "recording": "https://archive.org/details/gd1989-07-12.140351.sbd.miller.flac2496",
       "venueName": "Robert F. Kennedy Stadium",
-      "city": "Washington DC, DC",
+      "city": "Washington, DC",
       "showId": "gd-1989-07-12",
       "runnersUp": [
         {
@@ -14942,7 +14996,7 @@
     },
     "last": {
       "date": "1995-05-20",
-      "venue": "Sam Boyd Silver Bowl - Las Vegas, NV",
+      "venue": "Sam Boyd Silver Bowl, U.N.L.V. - Las Vegas, NV",
       "source": "https://www.setlists.net/?show_id=2324",
       "audio": "https://archive.org/download/gd1995-05-20.153190.sony.bregman.miller.vernon.f1648/03%20-%20The%20Race%20Is%20On.mp3",
       "track": "03 - The Race Is On",
@@ -14950,7 +15004,9 @@
       "combined": false,
       "identifier": "gd1995-05-20.153190.sony.bregman.miller.vernon.f1648",
       "recording": "https://archive.org/details/gd1995-05-20.153190.sony.bregman.miller.vernon.f1648",
-      "showId": "gd-1995-05-20"
+      "showId": "gd-1995-05-20",
+      "venueName": "Sam Boyd Silver Bowl, U.N.L.V.",
+      "city": "Las Vegas, NV"
     },
     "best": {
       "date": "1973-11-17",
@@ -15028,7 +15084,7 @@
     },
     "last": {
       "date": "1989-07-17",
-      "venue": "Alpine Valley Music Theater - East Troy, WI",
+      "venue": "Alpine Valley Music Theatre - East Troy, WI",
       "source": "https://www.setlists.net/?show_id=1897",
       "audio": "https://archive.org/download/gd89-07-17.sbd.unknown.17702.sbeok.shnf/gd1989-07-17d1t09.mp3",
       "track": "When Push Comes to Shove",
@@ -15036,7 +15092,9 @@
       "combined": false,
       "identifier": "gd89-07-17.sbd.unknown.17702.sbeok.shnf",
       "recording": "https://archive.org/details/gd89-07-17.sbd.unknown.17702.sbeok.shnf",
-      "showId": "gd-1989-07-17"
+      "showId": "gd-1989-07-17",
+      "venueName": "Alpine Valley Music Theatre",
+      "city": "East Troy, WI"
     },
     "best": {
       "date": "1987-03-26",
@@ -15103,7 +15161,7 @@
     "count": 58,
     "first": {
       "date": "1984-06-14",
-      "venue": "Red Rocks Amphitheater - Morrison, CO",
+      "venue": "Red Rocks Amphitheatre - Morrison, CO",
       "source": "https://www.setlists.net/?show_id=1537",
       "audio": "https://archive.org/download/gd84-06-14.sbd.hinko.18804.sbeok.shnf/gd1984-06-14d2t03.mp3",
       "track": "Dear Mr. Fantasy >",
@@ -15111,7 +15169,9 @@
       "combined": true,
       "identifier": "gd84-06-14.sbd.hinko.18804.sbeok.shnf",
       "recording": "https://archive.org/details/gd84-06-14.sbd.hinko.18804.sbeok.shnf",
-      "showId": "gd-1984-06-14"
+      "showId": "gd-1984-06-14",
+      "venueName": "Red Rocks Amphitheatre",
+      "city": "Morrison, CO"
     },
     "last": {
       "date": "1990-07-21",
@@ -15799,7 +15859,7 @@
     },
     "best": {
       "date": "1989-07-17",
-      "venue": "Alpine Valley Music Theater - East Troy, WI",
+      "venue": "Alpine Valley Music Theatre - East Troy, WI",
       "source": "https://headyversion.com/song/347/grateful-dead/let-the-good-times-roll/",
       "sourceType": "headyversion",
       "votes": 47,
@@ -15813,7 +15873,7 @@
       "combined": false,
       "identifier": "gd89-07-17.sbd.unknown.17702.sbeok.shnf",
       "recording": "https://archive.org/details/gd89-07-17.sbd.unknown.17702.sbeok.shnf",
-      "venueName": "Alpine Valley Music Theater",
+      "venueName": "Alpine Valley Music Theatre",
       "city": "East Troy, WI",
       "showId": "gd-1989-07-17",
       "runnersUp": [
@@ -15893,7 +15953,7 @@
     },
     "best": {
       "date": "1982-08-07",
-      "venue": "Alpine Valley Music Theater - East Troy, WI",
+      "venue": "Alpine Valley Music Theatre - East Troy, WI",
       "source": "https://headyversion.com/song/201/grateful-dead/on-the-road-again/",
       "sourceType": "headyversion",
       "votes": 25,
@@ -15907,7 +15967,7 @@
       "combined": false,
       "identifier": "gd82-08-07.sbd-streeter-wise.unknown.7689.sbeok.shnf",
       "recording": "https://archive.org/details/gd82-08-07.sbd-streeter-wise.unknown.7689.sbeok.shnf",
-      "venueName": "Alpine Valley Music Theater",
+      "venueName": "Alpine Valley Music Theatre",
       "city": "East Troy, WI",
       "showId": "gd-1982-08-07",
       "runnersUp": [
@@ -16325,7 +16385,7 @@
     },
     "best": {
       "date": "1995-04-02",
-      "venue": "The Pyramid - Memphis, TN",
+      "venue": "Pyramid Arena - Memphis, TN",
       "source": "https://headyversion.com/song/337/grateful-dead/eternity/",
       "sourceType": "headyversion",
       "votes": 21,
@@ -16339,7 +16399,7 @@
       "combined": false,
       "identifier": "gd1995-04-02.sbd.unknown.5226.shnf",
       "recording": "https://archive.org/details/gd1995-04-02.sbd.unknown.5226.shnf",
-      "venueName": "The Pyramid",
+      "venueName": "Pyramid Arena",
       "city": "Memphis, TN",
       "showId": "gd-1995-04-02",
       "runnersUp": [
@@ -16761,7 +16821,7 @@
     "count": 34,
     "first": {
       "date": "1988-06-22",
-      "venue": "Alpine Valley Music Theater - East Troy, WI",
+      "venue": "Alpine Valley Music Theatre - East Troy, WI",
       "source": "https://www.setlists.net/?show_id=1810",
       "audio": "https://archive.org/download/gd1988-06-22.111276.NeumannKMF4.daweez.d5scott.flac16/d2t05.mp3",
       "track": "I Will Take You Home",
@@ -16769,7 +16829,9 @@
       "combined": false,
       "identifier": "gd1988-06-22.111276.NeumannKMF4.daweez.d5scott.flac16",
       "recording": "https://archive.org/details/gd1988-06-22.111276.NeumannKMF4.daweez.d5scott.flac16",
-      "showId": "gd-1988-06-22"
+      "showId": "gd-1988-06-22",
+      "venueName": "Alpine Valley Music Theatre",
+      "city": "East Troy, WI"
     },
     "last": {
       "date": "1990-07-14",
@@ -16929,7 +16991,7 @@
     },
     "best": {
       "date": "1986-07-07",
-      "venue": "Robert F. Kennedy Stadium - Washington DC, DC",
+      "venue": "Robert F. Kennedy Stadium - Washington, DC",
       "source": "https://headyversion.com/song/233/grateful-dead/satisfaction/",
       "sourceType": "headyversion",
       "votes": 29,
@@ -16944,7 +17006,7 @@
       "identifier": "gd1986-07-07.139417.FOB.SennME80.Hessberg.Miller.Noel.t-flac.24",
       "recording": "https://archive.org/details/gd1986-07-07.139417.FOB.SennME80.Hessberg.Miller.Noel.t-flac.24",
       "venueName": "Robert F. Kennedy Stadium",
-      "city": "Washington DC, DC",
+      "city": "Washington, DC",
       "showId": "gd-1986-07-07",
       "runnersUp": [
         {
@@ -17225,7 +17287,7 @@
     "count": 26,
     "first": {
       "date": "1978-08-31",
-      "venue": "Red Rocks Amphitheater - Morrison, CO",
+      "venue": "Red Rocks Amphitheatre - Morrison, CO",
       "source": "https://www.setlists.net/?show_id=1101",
       "audio": "https://archive.org/download/gd1978-08-31.sbd.miller.125882.flac16/gd78-08-31d1t07.mp3",
       "track": "From The Heart Of Me",
@@ -17235,7 +17297,9 @@
       "recording": "https://archive.org/details/gd1978-08-31.sbd.miller.125882.flac16",
       "rating": 4.25,
       "reviews": 5,
-      "showId": "gd-1978-08-31"
+      "showId": "gd-1978-08-31",
+      "venueName": "Red Rocks Amphitheatre",
+      "city": "Morrison, CO"
     },
     "last": {
       "date": "1979-02-17",
@@ -17677,7 +17741,7 @@
     },
     "last": {
       "date": "1993-12-09",
-      "venue": "Los Angeles Sports Arena - Los Angeles, CA",
+      "venue": "Sports Arena - Los Angeles, CA",
       "source": "https://www.setlists.net/?show_id=2210",
       "audio": "https://archive.org/download/gd1993-12-09.sbd.miller.91958.sbeok.flac16/gd93-12-09d2t04.mp3",
       "track": "Wave To The Wind ->",
@@ -17687,7 +17751,9 @@
       "recording": "https://archive.org/details/gd1993-12-09.sbd.miller.91958.sbeok.flac16",
       "rating": 4.2,
       "reviews": 6,
-      "showId": "gd-1993-12-09"
+      "showId": "gd-1993-12-09",
+      "venueName": "Sports Arena",
+      "city": "Los Angeles, CA"
     },
     "best": {
       "date": "1993-05-27",
@@ -17852,7 +17918,7 @@
     },
     "last": {
       "date": "1984-03-28",
-      "venue": "Marin County Veteran's Auditorium - San Rafael, CA",
+      "venue": "Marin County Veterans Auditorium - San Rafael, CA",
       "source": "https://www.setlists.net/?show_id=1511",
       "audio": "https://archive.org/download/gd84-03-28.fob-faintych.miller.27303.sbeok.shnf/gd84-03-28d1t10.mp3",
       "track": "Oh Babe, It Ain't No Lie",
@@ -17862,7 +17928,9 @@
       "recording": "https://archive.org/details/gd84-03-28.fob-faintych.miller.27303.sbeok.shnf",
       "rating": 3.93,
       "reviews": 16,
-      "showId": "gd-1984-03-28"
+      "showId": "gd-1984-03-28",
+      "venueName": "Marin County Veterans Auditorium",
+      "city": "San Rafael, CA"
     },
     "best": {
       "date": "1981-10-16",
@@ -18114,7 +18182,7 @@
     },
     "best": {
       "date": "1989-07-17",
-      "venue": "Alpine Valley Music Theater - East Troy, WI",
+      "venue": "Alpine Valley Music Theatre - East Troy, WI",
       "source": "https://headyversion.com/song/42/grateful-dead/built-to-last/",
       "sourceType": "headyversion",
       "votes": 31,
@@ -18128,7 +18196,7 @@
       "combined": false,
       "identifier": "gd89-07-17.sbd.unknown.17702.sbeok.shnf",
       "recording": "https://archive.org/details/gd89-07-17.sbd.unknown.17702.sbeok.shnf",
-      "venueName": "Alpine Valley Music Theater",
+      "venueName": "Alpine Valley Music Theatre",
       "city": "East Troy, WI",
       "showId": "gd-1989-07-17",
       "runnersUp": [
@@ -18273,7 +18341,7 @@
     },
     "last": {
       "date": "1970-02-28",
-      "venue": "Family Dog at The Great Highway - San Francisco, CA",
+      "venue": "Family Dog at the Great Highway - San Francisco, CA",
       "source": "https://www.setlists.net/?show_id=0558",
       "audio": "https://archive.org/download/gd70-02-28.sbd.cotsman.9377.sbeok.shnf/gd70-02-28d2t06.mp3",
       "track": "Mason's Children",
@@ -18283,7 +18351,9 @@
       "recording": "https://archive.org/details/gd70-02-28.sbd.cotsman.9377.sbeok.shnf",
       "rating": 4.42,
       "reviews": 15,
-      "showId": "gd-1970-02-28"
+      "showId": "gd-1970-02-28",
+      "venueName": "Family Dog at the Great Highway",
+      "city": "San Francisco, CA"
     },
     "best": {
       "date": "1970-01-24",
@@ -18489,7 +18559,7 @@
     },
     "best": {
       "date": "1994-06-25",
-      "venue": "Sam Boyd Silver Bowl - Las Vegas, NV",
+      "venue": "Sam Boyd Silver Bowl, U.N.L.V. - Las Vegas, NV",
       "source": "https://headyversion.com/song/363/grateful-dead/if-the-shoe-fits/",
       "sourceType": "headyversion",
       "votes": 9,
@@ -18503,7 +18573,7 @@
       "combined": false,
       "identifier": "gd1994-06-25.111610.Nak300CP4.Baker.Keo.GEMS.Flac1644",
       "recording": "https://archive.org/details/gd1994-06-25.111610.Nak300CP4.Baker.Keo.GEMS.Flac1644",
-      "venueName": "Sam Boyd Silver Bowl",
+      "venueName": "Sam Boyd Silver Bowl, U.N.L.V.",
       "city": "Las Vegas, NV",
       "showId": "gd-1994-06-25",
       "runnersUp": [
@@ -18606,7 +18676,7 @@
     "count": 16,
     "first": {
       "date": "1984-03-28",
-      "venue": "Marin County Veteran's Auditorium - San Rafael, CA",
+      "venue": "Marin County Veterans Auditorium - San Rafael, CA",
       "source": "https://www.setlists.net/?show_id=1511",
       "audio": "https://archive.org/download/gd84-03-28.fob-faintych.miller.27303.sbeok.shnf/gd84-03-28d2t04.mp3",
       "track": "Don't Need Love >",
@@ -18616,7 +18686,9 @@
       "recording": "https://archive.org/details/gd84-03-28.fob-faintych.miller.27303.sbeok.shnf",
       "rating": 3.93,
       "reviews": 16,
-      "showId": "gd-1984-03-28"
+      "showId": "gd-1984-03-28",
+      "venueName": "Marin County Veterans Auditorium",
+      "city": "San Rafael, CA"
     },
     "last": {
       "date": "1986-04-13",
@@ -18706,7 +18778,7 @@
     },
     "last": {
       "date": "1995-06-24",
-      "venue": "Robert F. Kennedy Stadium - Washington DC, DC",
+      "venue": "Robert F. Kennedy Stadium - Washington, DC",
       "source": "https://www.setlists.net/?show_id=2339",
       "audio": "https://archive.org/download/gd1995-06-24.schoeps.unknown.timw.8760.shnf/gd95-06-24d2t05.mp3",
       "track": "That Would Be Something->",
@@ -18714,7 +18786,9 @@
       "combined": true,
       "identifier": "gd1995-06-24.schoeps.unknown.timw.8760.shnf",
       "recording": "https://archive.org/details/gd1995-06-24.schoeps.unknown.timw.8760.shnf",
-      "showId": "gd-1995-06-24"
+      "showId": "gd-1995-06-24",
+      "venueName": "Robert F. Kennedy Stadium",
+      "city": "Washington, DC"
     },
     "best": {
       "date": "1991-09-25",
@@ -18884,7 +18958,7 @@
     },
     "last": {
       "date": "1973-06-10",
-      "venue": "Robert F. Kennedy Stadium - Washington DC, DC",
+      "venue": "Robert F. Kennedy Stadium - Washington, DC",
       "source": "https://www.setlists.net/?show_id=0859",
       "audio": "https://archive.org/download/gd1973-06-10.sbd.miller.89640.sbeok.flac16/gd73-06-10d1t05.mp3",
       "track": "Wave That Flag",
@@ -18894,7 +18968,9 @@
       "recording": "https://archive.org/details/gd1973-06-10.sbd.miller.89640.sbeok.flac16",
       "rating": 4.85,
       "reviews": 20,
-      "showId": "gd-1973-06-10"
+      "showId": "gd-1973-06-10",
+      "venueName": "Robert F. Kennedy Stadium",
+      "city": "Washington, DC"
     },
     "best": {
       "date": "1973-02-22",
