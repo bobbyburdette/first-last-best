@@ -573,6 +573,9 @@ def main():
     template = TEMPLATE.read_text()
     template = sub(template, NAV, '<nav id="songs" aria-label="Song collection">' + song_list_html(songs) + '</nav>')
     template = sub(template, r'<p class="scope-note">[^<]*?Dead tunes\.', f'<p class="scope-note">{len(songs)} Dead tunes.')
+    n_seq = sum(s.get('kind') == 'sequence' for s in songs)
+    template = sub(template, r'<h3>Which songs are here</h3><p>[^<]*?songs, plus [^<]*?live sequences:',
+                   f'<h3>Which songs are here</h3><p>{len(songs) - n_seq} songs, plus {n_seq} classic live sequences:')
     if not re.search(r'<section class="song-detail" id="detail" aria-live="polite">.*?</section></div>', template, re.S):
         raise SystemExit('template: #detail section not found')
 

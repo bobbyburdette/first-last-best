@@ -100,19 +100,23 @@
    "San Diego, CA"
   ],
   "Greek Theater, U. of California|Berkeley, CA": [
-   "Greek Theatre, U. Of California",
+   "Greek Theatre, UC Berkeley",
    "Berkeley, CA"
   ],
   "Greek Theater, University Of California|Berkeley, CA": [
-   "Greek Theatre, U. Of California",
+   "Greek Theatre, UC Berkeley",
    "Berkeley, CA"
   ],
   "Greek Theatre - University of California|Berkeley, CA": [
-   "Greek Theatre, U. Of California",
+   "Greek Theatre, UC Berkeley",
+   "Berkeley, CA"
+  ],
+  "Greek Theatre, U. Of California|Berkeley, CA": [
+   "Greek Theatre, UC Berkeley",
    "Berkeley, CA"
   ],
   "Greek Theatre, University Of California|Berkeley, CA": [
-   "Greek Theatre, U. Of California",
+   "Greek Theatre, UC Berkeley",
    "Berkeley, CA"
   ],
   "GrugaHalle|Essen, Germany": [
@@ -260,7 +264,7 @@
    "San Francisco, CA"
   ],
   "The Greek Theatre - University of California|Berkeley, CA": [
-   "Greek Theatre, U. Of California",
+   "Greek Theatre, UC Berkeley",
    "Berkeley, CA"
   ],
   "The Matrix|San Francisco, CA": [
@@ -294,6 +298,10 @@
   "Wembley Empire Pool|London": [
    "Wembley Empire Pool",
    "London, England"
+  ],
+  "William Randolph Hearst Greek Theatre, UC Berkeley|Berkeley, CA": [
+   "Greek Theatre, UC Berkeley",
+   "Berkeley, CA"
   ]
  }
 }
