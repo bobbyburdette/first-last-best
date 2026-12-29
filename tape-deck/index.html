@@ -809,16 +809,19 @@ const cur=()=>tape[side][i];
 const load=()=>{part=0;pos=0;const c=cur();if(!c||sim)return;au.src='https://archive.org/download/'+c.u[0]};
 const go=()=>{const c=cur();if(!c)return;on=true;last=performance.now();paint();if(sim)return;if(!au.src)load();au.play().catch(e=>{if(e.name==='NotAllowedError'){on=false;paint()}})};
 const stop=()=>{on=false;au.pause();paint()};
-au.onplaying=()=>{okOnce=true;sim=false;paint()};
+au.onplaying=()=>{claim();okOnce=true;sim=false;paint()};
 au.onerror=()=>{if(!au.getAttribute('src'))return;if(okOnce){setTimeout(()=>step(1),600);return}/* one bad tape, or no streaming here at all? ask for a tape known to work */const pr=new Audio();pr.preload='metadata';pr.onloadedmetadata=()=>{okOnce=true;step(1)};pr.onerror=preview;pr.src='https://archive.org/download/'+ROWS[0].u[0]};
 const preview=()=>{sim=true;au.removeAttribute('src');last=performance.now();$('foot').textContent='Couldn’t reach archive.org, so the tapes are running silent. Reload to try again. Every song, date and running time is real First Last Best data. The level meter is decoration.';paint()};
 au.onended=()=>{const c=cur();if(++part<c.u.length){au.src='https://archive.org/download/'+c.u[part];au.play().catch(()=>{})}else step(1)};
-/* the phone paused it (a call, headphones out): show that on the deck */
+/* the phone paused or played it (lock screen, a call, headphones out): show that on the deck */
+au.onplay=()=>{if(!on&&!busy){on=true;paint()}};
 au.onpause=()=>{if(on&&!busy&&!sim&&au.paused&&!au.ended){on=false;paint()}};
 /* lock screen: song, show and next/back keys */
 const MS=navigator.mediaSession;let told;
-const tell=()=>{if(!MS||!window.MediaMetadata)return;const c=cur();MS.playbackState=on?'playing':'paused';if(c&&told!==c){told=c;MS.metadata=new MediaMetadata({title:c.n,artist:`Grateful Dead, ${day(c.d)}`,album:`${c.v}, ${c.c}`,artwork:[{src:new URL('/icon-192.png',location.href).href,sizes:'192x192',type:'image/png'}]})}};
-if(MS)for(const[a,f]of Object.entries({play:()=>go(),pause:()=>stop(),previoustrack:()=>$('prev').click(),nexttrack:()=>$('next').click(),seekbackward:null,seekforward:null,seekto:e=>{if(!sim&&au.duration)au.currentTime=e.seekTime}}))try{MS.setActionHandler(a,f)}catch{}
+const tell=()=>{if(!MS||!window.MediaMetadata)return;const c=cur();if(c&&told!==c){told=c;MS.metadata=new MediaMetadata({title:c.n,artist:`Grateful Dead ${day(c.d)}, ${c.v}`,album:c.c,artwork:[{src:new URL('/icon-192.png',location.href).href,sizes:'192x192',type:'image/png'}]})}};
+/* iPhone picks its lock screen buttons when sound starts, so claim next/back then, and never mention the 10-second skips.
+   Play, pause and the scrub bar stay with iPhone's own handling, which can wake a sleeping page (same as app.js) */
+const claim=()=>{if(MS)for(const[a,f]of Object.entries({previoustrack:()=>$('prev').click(),nexttrack:()=>$('next').click()}))try{MS.setActionHandler(a,f)}catch{}};
 const step=n=>{i+=n;if(i<0)i=0;if(i>=tape[side].length){if(side===0&&tape[1].length)return turn(1,on);return eject(on)}load();on?go():paint()};
 /* ---- tapes */
 const fill=()=>{all=ROWS.filter(r=>ST[st].f(r)&&(year===1964||+r.d.slice(0,4)===year));const seen=new Set;all=all.filter(r=>{const k=r.n+r.d;return!seen.has(k)&&seen.add(k)});deal()};
