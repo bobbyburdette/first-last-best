@@ -27,7 +27,7 @@ The repos stay separate on purpose: each site deploys from its own `main`. The V
 ## Next
 
 1. Search Console (waiting on the owner's screenshots): confirm `sitemap.xml` is submitted, then review the Queries and Pages reports.
-2. "Radio" listening mode: mock up a playable tape deck with dial-in browsing and stations (every Best from 1977, only Firsts). An addition, not a replacement; ties in Playlist mode and Mixtapes from the backlog. Test early whether moving meters break iPhone background play; background play wins.
+2. "Radio" listening mode: a playable tape deck mockup is up at `/tape-deck/` (self-contained page; noindex, not in the menus or sitemap) for the owner to try. Waiting on their feedback and an iPhone lock-screen test before building it for real. An addition, not a replacement; ties in Playlist mode and Mixtapes from the backlog. Test early whether moving meters break iPhone background play; background play wins.
 3. Official releases on show pages ([issue 1](https://github.com/bobbyburdette/first-last-best/issues/1)).
 
 Longer list of ideas: `BACKLOG.md` in the archive repo.
