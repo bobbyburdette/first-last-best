@@ -26,7 +26,7 @@ The repos stay separate on purpose: each site deploys from its own `main`. The V
 
 ## Next
 
-1. Search Console: confirm `sitemap.xml` is submitted, then review the Queries and Pages reports.
+1. Search Console (waiting on the owner's screenshots): confirm `sitemap.xml` is submitted, then review the Queries and Pages reports.
 2. Official releases on show pages ([issue 1](https://github.com/bobbyburdette/first-last-best/issues/1)).
 
 Longer list of ideas: `BACKLOG.md` in the archive repo.
@@ -37,3 +37,7 @@ Longer list of ideas: `BACKLOG.md` in the archive repo.
 - No bootleg links or lists on show pages (issue 1).
 - JerryBase wins on what counts as a show, unless `data/rulings.json` says otherwise. Never scrape JerryBase.
 - The Vault is a sub-project of First Last Best, in its own repo (2026-12-29).
+- This file is the master record; chat threads are workspaces that read it and update it (2026-12-29).
+- One thread per project: "First Last Best HQ" covers this site, The Vault, growth and social. Unrelated sites get their own thread.
+- A big self-contained build can get its own thread named "FLB: <what it is>". When it's done, update this file and archive the thread.
+- When the HQ thread gets long or slow, start a new one with the same name and say "read STATUS.md and pick up".
