@@ -495,3 +495,25 @@ a.song-button{text-decoration:none;color:inherit}
 .tape-band.tb-best::after{background-position:100% 50%}
 @media (max-width:650px){.tape-band{padding:18px var(--pad-x) 14px}.tape-band .tape-band-title{font-size:40px}.tape-band .tape-band-title.is-long{font-size:30px}.tape-band .tb-song{font-size:12.5px}.tape-band::after{width:112px;height:112px;right:-14px}}
 .tp-warn{display:block;margin-top:3px;font-size:11px;font-style:italic;color:#9a3412}
+
+/* Song and show pages on phones: the song or show comes first */
+#list-toggle{display:none}
+@media (max-width:650px){
+.is-page header{display:flex;justify-content:flex-start;padding:0;min-height:76px;align-items:center}
+.is-page .brand-logo{width:150px}
+.is-page main{position:relative}
+.is-page .intro{padding:0;margin:0;border:0;min-height:0}
+.is-page .intro h1,.is-page .intro-sub,.is-page .intro .eyebrow{display:none}
+.is-page .intro-top{position:absolute;right:0;top:-54px;margin:0}
+.is-page .workspace{min-height:0}
+.is-page .workspace>aside{padding:10px 0}
+.is-page .side-inner{display:flex;flex-wrap:wrap;align-items:center}
+.is-page .search-wrap{flex:1;min-width:0;margin:0 0 0 10px}
+.is-page #search{min-width:0;width:100%}
+.is-page #list-toggle{display:inline-flex;align-items:center;min-height:46px;margin:0 10px 0 8px;padding:0 13px;background:none;border:1px solid var(--line);color:var(--text);font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}
+.is-page .side-inner>:is(.list-heading,#rank-note,#songs,.scope-note){flex:0 0 100%;min-width:0}
+.is-page:not(.list-open) .side-inner>:is(.list-heading,#rank-note,#songs,.scope-note){display:none}
+.is-page.list-open #songs{height:auto;max-height:46vh}
+.is-page .show-back.is-plain{display:none}
+.is-page .song-detail{padding-top:16px}
+}

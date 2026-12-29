@@ -348,7 +348,7 @@ function showShow(d,push=true,autoplay=false){
  const sameVenue=showIndex.filter(x=>x.vk===e.vk&&x.d!==d);
  const md=new Date(y,m-1,dd).toLocaleDateString('en-US',{month:'short',day:'numeric'});
  const nPlay=items.filter(x=>playable(x.p)).length;
- $('#detail').innerHTML=`<div class="show-page"><button type="button" class="show-back" id="day-back">${backLabel()}</button>${ticketHTML(e,n,t,items.length)}
+ $('#detail').innerHTML=`<div class="show-page"><button type="button" class="show-back${dayReturn?'':' is-plain'}" id="day-back">${backLabel()}</button>${ticketHTML(e,n,t,items.length)}
  <div class="show-actions">${e.id?`<button type="button" class="show-btn primary" id="show-play-full">${icon('play')} Full show</button>`:''}${nPlay>1?`<button type="button" class="show-btn" data-day-all="0">${icon('play')} Play all ${nPlay}</button>`:''}<button type="button" class="show-btn" id="show-this-day">${escapeHTML(md)} in Dead history ${icon('next')}</button></div>
  <section class="setlist" id="setlist" aria-label="Setlist"><p class="sl-loading">Loading the setlist…</p></section>
  ${items.length?`<div class="show-tapes">${items.map((x,i)=>dayTapeHTML(x,0,i,Infinity)).join('')}</div>`:''}
@@ -513,3 +513,12 @@ if('mediaSession' in navigator){const on=(a,f)=>{try{navigator.mediaSession.setA
 (()=>{const ver=d=>[d.match?.(/app\.js\?v=\d+/)?.[0],d.match?.(/style\.css\?v=\d+/)?.[0]].join('|');const cur=ver(document.documentElement.innerHTML);let last=0;
 async function check(){if(Date.now()-last<60000)return;last=Date.now();try{const r=await fetch('./?update-check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const lm=r.headers.get('last-modified')||'',liveAt=Date.parse(lm),loadedAt=Date.parse(document.lastModified),live=ver(await r.text());const newer=(live!=='|'&&live!==cur)||(liveAt&&loadedAt&&liveAt-loadedAt>1000);if(!newer||!(audio.paused||audio.ended))return;const key=live+lm;try{if(sessionStorage.getItem('flb-update')===key)return;sessionStorage.setItem('flb-update',key)}catch{return}location.reload()}catch{}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});addEventListener('pageshow',e=>{if(e.persisted)check()});setTimeout(check,3000)})();
+
+/* Song and show pages on phones open on the song or show; the list is one tap away */
+{const b=document.createElement('button');b.type='button';b.id='list-toggle';$('.search-wrap').after(b);
+ const open=v=>{document.body.classList.toggle('list-open',v);b.setAttribute('aria-expanded',String(v));b.textContent=v?'Close':'All songs'};open(false);b.setAttribute('aria-controls','songs');
+ const sync=()=>{document.body.classList.toggle('is-page',/^\/(song|show)\//.test(location.pathname));open(false);$('#search').placeholder=document.body.classList.contains('is-page')&&matchMedia('(max-width:650px)').matches?'Song, date or city':'Song, date, city or state…'};
+ b.onclick=()=>open(!document.body.classList.contains('list-open'));
+ $('#search').addEventListener('input',()=>{if($('#search').value)open(true)});
+ for(const k of['pushState','replaceState']){const f=history[k].bind(history);history[k]=(...a)=>{f(...a);sync()}}
+ addEventListener('popstate',sync);sync()}
