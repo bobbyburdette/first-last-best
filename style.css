@@ -517,3 +517,13 @@ a.song-button{text-decoration:none;color:inherit}
 .is-page .show-back.is-plain{display:none}
 .is-page .song-detail{padding-top:16px}
 }
+
+/* Tape cards on phones: Play comes right after the tape; the notes and tape details follow */
+@media (max-width:650px){
+.tape>.tape-actions{order:1;margin:0 0 18px;flex-direction:row;flex-wrap:nowrap;gap:8px}
+.tape>.tape-actions button{flex:1 1 auto;width:auto;min-width:0;padding:0 8px;font-size:13px;white-space:nowrap}
+.tape>.tape-note,.tape>.tape-info{order:2}
+.tape>.runners-up{order:3}
+.tape>.source-links{order:4}
+}
+@media (max-width:350px){.tape>.tape-actions{flex-wrap:wrap}}
