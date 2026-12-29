@@ -16,7 +16,7 @@ The repos stay separate on purpose: each site deploys from its own `main`. The V
 
 ## Live
 
-- **First Last Best:** last site change 2026-12-08 (venue names, song history heading, live song count).
+- **First Last Best:** last site change 2026-12-29. On phones, song and show pages open on the song or show (slim search bar, list behind "All songs"), Play sits right under the tape on every card, and each page's title is its main headline.
 - **The Vault:** last change 2026-12-26 (Vintage Dead added to Bootlegs). All labels on the 36 Dead singles checked against deaddisc.
 - **Search:** verified with Google by DNS record at IONOS. Bing and others are told about changes by `tools/indexnow.py`.
 
@@ -27,7 +27,8 @@ The repos stay separate on purpose: each site deploys from its own `main`. The V
 ## Next
 
 1. Search Console (waiting on the owner's screenshots): confirm `sitemap.xml` is submitted, then review the Queries and Pages reports.
-2. Official releases on show pages ([issue 1](https://github.com/bobbyburdette/first-last-best/issues/1)).
+2. "Radio" listening mode: mock up a playable tape deck with dial-in browsing and stations (every Best from 1977, only Firsts). An addition, not a replacement; ties in Playlist mode and Mixtapes from the backlog. Test early whether moving meters break iPhone background play; background play wins.
+3. Official releases on show pages ([issue 1](https://github.com/bobbyburdette/first-last-best/issues/1)).
 
 Longer list of ideas: `BACKLOG.md` in the archive repo.
 

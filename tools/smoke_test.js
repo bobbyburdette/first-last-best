@@ -31,13 +31,14 @@ server.listen(0, async () => {
   p.setDefaultTimeout(8000);
   p.on('pageerror', e => errors.push(e.message));
   p.on('response', r => { if (r.url().startsWith(B) && r.status() >= 400 && !/\/(song|show|day)\/nope/.test(r.url())) missing.push(r.status() + ' ' + r.url()); });
-  const at = () => new URL(p.url()).pathname, h2 = () => p.textContent('#detail h2'), wait = (ms = 900) => p.waitForTimeout(ms);
+  const at = () => new URL(p.url()).pathname, h2 = () => p.textContent('#detail .detail-title'), wait = (ms = 900) => p.waitForTimeout(ms);
   const go = async url => { await p.goto(B + url); await wait(1500); };
 
   try {
     await go('/'); check('home opens a song', (await h2()).length > 0 && at() === '/');
     await go('/song/dark-star/'); check('song page', (await h2()) === 'Dark Star' && at() === '/song/dark-star/');
-    check('song page on a phone starts with the song', await p.evaluate(() => document.querySelector('#detail h2').getBoundingClientRect().top < 300 && !document.querySelector('#songs').offsetHeight));
+    check('song page on a phone starts with the song', await p.evaluate(() => document.querySelector('#detail .detail-title').getBoundingClientRect().top < 300 && !document.querySelector('#songs').offsetHeight));
+    check('one headline: the song', await p.evaluate(() => [...document.querySelectorAll('h1')].map(e => e.textContent).join() === 'Dark Star'));
     await p.click('#list-toggle'); await p.click('.song-button[data-song="Bertha"]'); await wait();
     check('pick a song from the list', (await h2()) === 'Bertha' && at() === '/song/bertha/');
     await p.click('#this-day'); await wait(); check('this day', at() === '/this-day/');
