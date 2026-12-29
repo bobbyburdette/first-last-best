@@ -37,7 +37,8 @@ server.listen(0, async () => {
   try {
     await go('/'); check('home opens a song', (await h2()).length > 0 && at() === '/');
     await go('/song/dark-star/'); check('song page', (await h2()) === 'Dark Star' && at() === '/song/dark-star/');
-    await p.click('.song-button[data-song="Bertha"]'); await wait();
+    check('song page on a phone starts with the song', await p.evaluate(() => document.querySelector('#detail h2').getBoundingClientRect().top < 300 && !document.querySelector('#songs').offsetHeight));
+    await p.click('#list-toggle'); await p.click('.song-button[data-song="Bertha"]'); await wait();
     check('pick a song from the list', (await h2()) === 'Bertha' && at() === '/song/bertha/');
     await p.click('#this-day'); await wait(); check('this day', at() === '/this-day/');
     await p.goBack(); await wait(); check('back from this day', (await h2()) === 'Bertha');
