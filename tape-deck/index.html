@@ -812,13 +812,19 @@ const stop=()=>{on=false;au.pause();paint()};
 au.onplaying=()=>{okOnce=true;sim=false;paint()};
 au.onerror=()=>{if(!au.getAttribute('src'))return;if(okOnce){setTimeout(()=>step(1),600);return}/* one bad tape, or no streaming here at all? ask for a tape known to work */const pr=new Audio();pr.preload='metadata';pr.onloadedmetadata=()=>{okOnce=true;step(1)};pr.onerror=preview;pr.src='https://archive.org/download/'+ROWS[0].u[0]};
 const preview=()=>{sim=true;au.removeAttribute('src');last=performance.now();$('foot').textContent='Couldn’t reach archive.org, so the tapes are running silent. Reload to try again. Every song, date and running time is real First Last Best data. The level meter is decoration.';paint()};
-au.onended=()=>{const c=cur();if(++part<c.u.length){au.src='https://archive.org/download/'+c.u[part];au.play()}else step(1)};
+au.onended=()=>{const c=cur();if(++part<c.u.length){au.src='https://archive.org/download/'+c.u[part];au.play().catch(()=>{})}else step(1)};
+/* the phone paused it (a call, headphones out): show that on the deck */
+au.onpause=()=>{if(on&&!busy&&!sim&&au.paused&&!au.ended){on=false;paint()}};
+/* lock screen: song, show and next/back keys */
+const MS=navigator.mediaSession;let told;
+const tell=()=>{if(!MS||!window.MediaMetadata)return;const c=cur();MS.playbackState=on?'playing':'paused';if(c&&told!==c){told=c;MS.metadata=new MediaMetadata({title:c.n,artist:`Grateful Dead, ${day(c.d)}`,album:`${c.v}, ${c.c}`,artwork:[{src:new URL('/icon-192.png',location.href).href,sizes:'192x192',type:'image/png'}]})}};
+if(MS)for(const[a,f]of Object.entries({play:()=>go(),pause:()=>stop(),previoustrack:()=>$('prev').click(),nexttrack:()=>$('next').click(),seekbackward:null,seekforward:null,seekto:e=>{if(!sim&&au.duration)au.currentTime=e.seekTime}}))try{MS.setActionHandler(a,f)}catch{}
 const step=n=>{i+=n;if(i<0)i=0;if(i>=tape[side].length){if(side===0&&tape[1].length)return turn(1,on);return eject(on)}load();on?go():paint()};
 /* ---- tapes */
 const fill=()=>{all=ROWS.filter(r=>ST[st].f(r)&&(year===1964||+r.d.slice(0,4)===year));const seen=new Set;all=all.filter(r=>{const k=r.n+r.d;return!seen.has(k)&&seen.add(k)});deal()};
 const mix=a=>{a=[...a];for(let k=a.length;k>1;){const j=Math.floor(Math.random()*k--);[a[k],a[j]]=[a[j],a[k]]}return a};
 const deal=()=>{if(!pool.length)pool=mix(all);tape=[[],[]];for(const s of[0,1]){let left=SIDE;pool=pool.filter(r=>r.t<=left?(tape[s].push(r),left-=r.t,false):true)}side=0;i=0;au.pause();au.removeAttribute('src');load()};
-const swap=(cls,fn,play)=>{if(busy)return;busy=1;on=false;au.pause();paint();$('bay').classList.add(cls);setTimeout(()=>{fn();paint();list();$('bay').classList.remove(cls);setTimeout(()=>{busy=0;if(play)go()},330)},330)};
+const swap=(cls,fn,play)=>{if(busy)return;if(document.hidden){fn();list();if(play)go();return}busy=1;on=false;au.pause();paint();$('bay').classList.add(cls);setTimeout(()=>{fn();paint();list();$('bay').classList.remove(cls);setTimeout(()=>{busy=0;if(play)go()},330)},330)};
 const eject=play=>swap('out',deal,play),turn=(s,play)=>swap('flip',()=>{side=s;i=0;load()},play);
 const tune=()=>{pool=[];const p=on;busy=0;on=false;fill();paint();list();if(p&&cur())go()};
 /* ---- drawing */
@@ -829,7 +835,7 @@ const yname=()=>year===1964?'any year':year;
 const title=()=>st==='j'?(year===1964?'Long jams, any year':`Long jams of ${year}`):(year===1964?`Every ${ST[st].t}`:`Every ${ST[st].t} from ${year}`);
 const fit=(el,s,max,w)=>{el.textContent=s;el.setAttribute('font-size',max);const l=el.getComputedTextLength();if(l>w)el.setAttribute('font-size',max*w/l)};
 function dial(){const w=$('dial').clientWidth,x=y=>18+(y-1964)/31*(w-36);let s='';for(let y=1964;y<=1995;y++){const big=y===1964||y%5===0;s+=`<path d="M${x(y)} 0v${big?22:12}" stroke="#26272b" stroke-width="${big?2.500:1.200}"/>`;if(big)s+=y===1964?`<text x="8" y="38">Any</text>`:y===1965?'':`<text x="${x(y)}" y="38" text-anchor="middle">${"'"+String(y).slice(2)}</text>`}$('scale').innerHTML=s;const nx=x(year),o=$('yo');$('needle').style.left=nx+'px';o.textContent=year===1964?'Any year':year;const ow=o.offsetWidth;o.style.left=(nx+10+ow>w-6?nx-ow-10:nx+10)+'px';$('year').setAttribute('aria-valuetext',o.textContent)}
-function paint(){const c=cur(),[kn,kc,ki]=c?KIND[c.k]:['','#55565c',1];$('deck').classList.toggle('playing',on);$('deck').style.setProperty('--k',kc);
+function paint(){tell();const c=cur(),[kn,kc,ki]=c?KIND[c.k]:['','#55565c',1];$('deck').classList.toggle('playing',on);$('deck').style.setProperty('--k',kc);
  $('d1').textContent=c?`${kn} · Side ${'AB'[side]}, ${i+1} of ${tape[side].length}`:'Nothing but static';$('d2').textContent=on?(sim?'Preview':sim===false?'On tape':'Loading'):'Paused';
  $('d3').textContent=c?c.n:`No ${ST[st].l} in ${year}`;$('d5').textContent=c?`${day(c.d)} ${c.v}, ${c.c}`:'Turn the dial or try another station';
  $('side').textContent='AB'[side];$('band').setAttribute('fill',kc);fit($('l1'),c?c.n:'Blank tape',33,280);fit($('l2'),c?`${day(c.d)} ${c.v}`:'',24,280);
