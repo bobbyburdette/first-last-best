@@ -1,4 +1,5 @@
-"""Write a crawlable page for every song and show, plus sitemap.xml and 404.html.
+"""Write a crawlable page for every song and show, plus sitemap.xml, 404.html and
+deck.json (the Tape Deck's picks).
 
 Each page is index.html with its own title, description, structured data and a plain-text
 summary of the answer (first, last and best versions), so search engines and AI crawlers that
@@ -492,6 +493,35 @@ def write(path, text, changed):
         changed.append(path)
 
 
+def deck_json(songs, shows):
+    """Every First, Last and Best pick with a tape, for the Tape Deck (/deck.json, one pick per line).
+    `parts` are the tape's files in play order. `documented` is the real first/last date when that show has no
+    tape and the pick plays the nearest show that does."""
+    by_date, prefix, rows = {s['d']: s for s in shows}, 'https://archive.org/download/', []
+    for song in songs:
+        for k in ('first', 'last', 'best'):
+            p = song.get(k) or {}
+            show = by_date.get(p.get('date'), {})
+            tracks = p.get('tracks') or ([{'url': p['audio'], 'duration': p.get('duration')}] if p.get('audio') else [])
+            parts = [{'path': t['url'].removeprefix(prefix), 'seconds': deck_seconds(t.get('duration') or (p.get('duration') if len(tracks) == 1 else None))}
+                     for t in tracks]
+            if not parts or show.get('x') or not all(x['seconds'] for x in parts):
+                continue
+            rows.append({'song': song.get('short') or song['name'], 'slug': slug(song['name']),
+                         'kind': 'longest' if k == 'best' and p.get('sourceType') != 'headyversion' else k,
+                         'date': p['date'], 'venue': show.get('v') or p.get('venueName') or p['venue'].split(' - ')[0],
+                         'city': show.get('c') or p.get('city') or '', 'seconds': sum(x['seconds'] for x in parts), 'parts': parts,
+                         **({'documented': p['documented']['date']} if k != 'best' and (p.get('documented') or {}).get('date') else {})})
+    return '[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in rows) + '\n]\n'
+
+
+def deck_seconds(text):
+    total = 0
+    for x in str(text or 0).split(':'):
+        total = total * 60 + int(float(x))
+    return total
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--check', action='store_true', help='report stale pages without writing')
@@ -619,6 +649,7 @@ def main():
             expected[flb.ROOT / p['path'].strip('/') / fname] = json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
     nf = render(template, {**pages[-1], 'path': '/', 'title': 'Page not found | First Last Best'})
     expected[flb.ROOT / '404.html'] = nf.replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"', 1)
+    expected[flb.ROOT / 'deck.json'] = deck_json(songs, shows)
     urls = ['/', '/this-day/'] + [p['path'] for p in pages if p['path'] != '/this-day/']
     expected[flb.ROOT / 'sitemap.xml'] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                                          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

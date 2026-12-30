@@ -45,7 +45,8 @@ Static site on GitHub Pages at firstlastbest.com. No framework, bundler, server,
 | `tapes.json` | Tape notes shown on cards |
 | `data/` | Setlists (4 MB), alternate tapes, venue names, and `rulings.json` (decisions made by a person) |
 | `song/`, `show/`, `day/`, `this-day/`, `sitemap.xml`, `404.html` | **Generated. Never edit by hand** |
-| `tape-deck/` | Self-contained Tape Deck mockup. Unlisted |
+| `tape-deck/` | The Tape Deck page. Unlisted. How it works and what changed: `tape-deck/README.md` |
+| `deck.json` | **Generated.** Every pick with a tape, for the Tape Deck |
 | `tools/` | Python 3 (standard library only) and the browser test. See `tools/README.md` |
 
 Outside services: archive.org (audio and tape details), Google Fonts, GoatCounter (visit counts).
@@ -82,7 +83,6 @@ JerryBase wins unless `data/rulings.json` says otherwise. Use the scripts in `to
 - **Lock screen on the main player:** `app.js` sets next and back when the page loads. In the Tape Deck, that approach showed 10-second skips on iPhone. Not yet checked on the main site.
 - **Smoke test fails now and then** with a missing `plays.json`. The test opens a random song, and 8 of the 230 (sequences, plus Funiculi Funicula) have no such file. The page copes; the test should too.
 - **No staging site.** Unfinished work can only be seen locally or at an unlisted address on the live site.
-- **Tape Deck data is a copy.** The mockup has its picks pasted in, so it won't follow changes to `songs.json`.
 - **Not confirmed on a real iPhone:** the next song starting by itself while the phone is locked.
 
 ## Before integrating the new Tape Deck
@@ -100,12 +100,11 @@ What the current one does, and what was learned on a real iPhone:
 9. **No deck sound effects.** Tried, and the owner rejected them.
 10. **Tapes are C-90:** two sides of 45 minutes, filled using real track lengths.
 
-Mockup row format: `[song, kind, date, venue, city, seconds, [archive.org paths]]`, where kind is `f` first, `l` last, `b` best or `x` longest. Prefix paths with `https://archive.org/download/`. There are 684 rows.
+The picks come from `/deck.json`. Its fields are described in `tape-deck/README.md`.
 
 Suggested integration:
 
 - Keep it a separate page. It shouldn't need changes to `app.js`, `style.css` or `index.html` beyond one link.
-- Claude adds a generated `/deck.json` in the row format above, so the deck always matches the site.
 - Keep the address `/tape-deck/`, and keep it `noindex` until launch.
 - If it saves tapes on the device, prefix storage keys with `flb-deck-`. The main site already uses `flb-`.
 - Check at 360, 390 and 1280 pixels wide, with reduced motion on, by keyboard, and on a real iPhone with the screen locked.
