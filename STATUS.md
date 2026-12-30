@@ -22,7 +22,7 @@ The repos stay separate on purpose: each site deploys from its own `main`. The V
 
 ## In progress
 
-- Tape Deck redesign: Codex is building the replacement for the mockup at `/tape-deck/`. Leave the current one alone. Nothing pushed to GitHub yet as of 2026-12-30.
+- Tape Deck redesign: Codex is building the replacement for the mockup at `/tape-deck/`. The redesign is in pull request 3 (draft). Claude's playback, data and text-size fixes are in a second pull request that merges into it; details in `tape-deck/README.md`. Neither is live. Next: test on a real iPhone, and the owner decides on the cassette's bolt art.
 
 ## Next
 
