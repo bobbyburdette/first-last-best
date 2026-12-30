@@ -2,7 +2,7 @@
 
 Where the project stands. Read this first in any session; update it before finishing one. This file is public (GitHub Pages serves it), so no traffic numbers, growth plans or personal details here. Those go in `GROWTH.md` in the private archive repo.
 
-_Updated 2026-12-29_
+_Updated 2026-12-30_
 
 ## The pieces
 
@@ -22,18 +22,19 @@ The repos stay separate on purpose: each site deploys from its own `main`. The V
 
 ## In progress
 
-- Nothing half-built in either site.
+- Tape Deck redesign: Codex is building the replacement for the mockup at `/tape-deck/`. Leave the current one alone. Nothing pushed to GitHub yet as of 2026-12-30.
 
 ## Next
 
 1. Search Console (waiting on the owner's screenshots): confirm `sitemap.xml` is submitted, then review the Queries and Pages reports.
-2. "Radio" listening mode: a playable tape deck mockup is up at `/tape-deck/` (self-contained page; noindex, not in the menus or sitemap) for the owner to try. Owner confirmed on a real iPhone that music keeps playing when locked (with the moving meter); still to confirm that the next song starts while locked. No deck sound effects: tried and rejected. Next: owner's call on building it for real. An addition, not a replacement; ties in Playlist mode and Mixtapes from the backlog. Test early whether moving meters break iPhone background play; background play wins.
+2. "Radio" listening mode: a playable tape deck mockup is up at `/tape-deck/` (self-contained page; noindex, not in the menus or sitemap) for the owner to try. Owner confirmed on a real iPhone that music keeps playing when locked (with the moving meter); still to confirm that the next song starts while locked. No deck sound effects: tried and rejected. Next and back buttons confirmed on the iPhone lock screen. An addition, not a replacement; ties in Playlist mode and Mixtapes from the backlog.
 3. Official releases on show pages ([issue 1](https://github.com/bobbyburdette/first-last-best/issues/1)).
 
 Longer list of ideas: `BACKLOG.md` in the archive repo.
 
 ## Decided
 
+- Two developers, Claude and Codex, with the owner as product owner and creative director. Work happens on branches; nothing merges to `main` without the owner's explicit approval. Details in `DEVELOPMENT.md` (2026-12-30).
 - Hosting is GitHub Pages only (Nov 2026).
 - No bootleg links or lists on show pages (issue 1).
 - JerryBase wins on what counts as a show, unless `data/rulings.json` says otherwise. Never scrape JerryBase.
