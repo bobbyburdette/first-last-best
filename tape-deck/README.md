@@ -42,19 +42,21 @@ No artwork, colors or layout were changed.
 - Removed the `songNames` map. Song links use `slug`.
 
 **Words**
-- The First and Last descriptions no longer say "for the first time in 1981", which was wrong for some songs. They now say "Earliest surviving tape of each song" and "Latest surviving tape of each song".
 - 35 picks play a stand-in show. Those lines end with a note such as "* First played 3/25/67".
-- New messages: "No connection. Press Play to try again." and "Couldn't load the tapes / Reload to try again".
+- New message if the song list doesn't load: "Couldn't load the tapes / Reload to try again".
 
-**Type** (one commented block at the end of the stylesheet)
-- Button labels: 9px to 12px on phones, 10px to 13px on larger screens, in a condensed face. On phones, "New Tape" and "Long Jams" wrap to two lines.
-- Display, venue lines, track numbers, side times and "Grateful Dead Live Tapes": at least 12px. "2 x 45 MIN": 11px.
-- On phones the title leaves a little more room for the larger C-90 stamp.
-- Station buttons and links have a taller invisible touch area.
-- Left small on purpose as decoration: STEREO, TYPE I, dial and meter numbers.
+**Merged with Codex's second update (`d5e2916179`)**
 
-**Files**
-- Removed `review/phone.png` and `review/desktop.png`, which would have been public on the live site.
+We fixed some of the same things at the same time. What was kept:
+
+| Area | Kept | Why |
+|---|---|---|
+| All styles: text sizes, button sizes, spacing | Codex | Design is Codex's. Claude's type block was dropped |
+| Descriptions, "Offline", "Retrying", "Lost the connection" | Codex | Same reason |
+| Removing the review screenshots | Both | |
+| Signal recovery | Claude | It resumes from the same spot in the song. Codex's restarted the song from 0:00 |
+| Slider and clock on multi-part picks | Claude | Only fixed in this version |
+| Song list | Claude | `/deck.json` replaces the pasted rows and `songNames` |
 
 ### Still open
 
