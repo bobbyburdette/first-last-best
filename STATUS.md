@@ -22,12 +22,13 @@ The repos stay separate on purpose: each site deploys from its own `main`. The V
 
 ## In progress
 
-- Tape Deck redesign: Codex is building the replacement for the mockup at `/tape-deck/`. The redesign is in pull request 3 (draft). Claude's playback, data and text-size fixes are in a second pull request that merges into it; details in `tape-deck/README.md`. Neither is live. Next: test on a real iPhone, and the owner decides on the cassette's bolt art.
+- Tape Deck redesign (Codex's design, Claude's playback and data): merged to `main` on 2026-12-30 in pull requests 3 and 4, for the unlisted page `/tape-deck/`. Details in `tape-deck/README.md`. Next: the owner tests it on a real iPhone, and decides on the cassette's bolt art before the page is shared.
+- GitHub Pages publishing stalled on 2026-12-30: jobs sat in the queue without starting. If a merge doesn't show up on the site, check the newest "pages build and deployment" run.
 
 ## Next
 
 1. Search Console (waiting on the owner's screenshots): confirm `sitemap.xml` is submitted, then review the Queries and Pages reports.
-2. "Radio" listening mode: a playable tape deck mockup is up at `/tape-deck/` (self-contained page; noindex, not in the menus or sitemap) for the owner to try. Owner confirmed on a real iPhone that music keeps playing when locked (with the moving meter); still to confirm that the next song starts while locked. No deck sound effects: tried and rejected. Next and back buttons confirmed on the iPhone lock screen. An addition, not a replacement; ties in Playlist mode and Mixtapes from the backlog.
+2. "Radio" listening mode: the Tape Deck at `/tape-deck/` (noindex, not in the menus or sitemap). On the first mockup, the owner confirmed on a real iPhone that music keeps playing when locked (with the moving meter); still to confirm that the next song starts while locked. No deck sound effects: tried and rejected. Next and back buttons confirmed on the iPhone lock screen. An addition, not a replacement; ties in Playlist mode and Mixtapes from the backlog.
 3. Official releases on show pages ([issue 1](https://github.com/bobbyburdette/first-last-best/issues/1)).
 
 Longer list of ideas: `BACKLOG.md` in the archive repo.
