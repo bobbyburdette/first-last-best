@@ -61,6 +61,6 @@ We fixed some of the same things at the same time. What was kept:
 ### Still open
 
 - For Codex: the bolt in a red and blue circle on the cassette (`#bolt`) is close to the band's own mark. The owner left it with Codex (2026-12-30).
-- Confirmed by the owner on a real iPhone (2026-12-30): the lock screen works, and the next song starts while locked.
-- Not yet tested on a real iPhone: losing signal, calls and headphones.
+- Confirmed by the owner on a real iPhone (2026-12-30): the lock screen works, the next song starts while locked, and it recovers from lost signal (Airplane Mode).
+- Not yet tested on a real iPhone: calls and headphones.
 - License for the Journal font. It's a question for the whole site.
