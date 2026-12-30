@@ -22,7 +22,7 @@ The repos stay separate on purpose: each site deploys from its own `main`. The V
 
 ## In progress
 
-- Tape Deck redesign (Codex's design, Claude's playback and data): merged to `main` on 2026-12-30 in pull requests 3 and 4, for the unlisted page `/tape-deck/`. Details in `tape-deck/README.md`. The owner confirmed on a real iPhone that the lock screen works and the next song starts while locked. Next: the owner tests losing signal, and decides on the cassette's bolt art before the page is shared.
+- Tape Deck redesign (Codex's design, Claude's playback and data): merged to `main` on 2026-12-30 in pull requests 3 and 4, for the unlisted page `/tape-deck/`. Details in `tape-deck/README.md`. The owner confirmed on a real iPhone that the lock screen works and the next song starts while locked. Next: the owner tests losing signal, and Codex handles the cassette's bolt art before the page is shared.
 - GitHub Pages publishing stalled on 2026-12-30: jobs sat in the queue without starting. If a merge doesn't show up on the site, check the newest "pages build and deployment" run.
 
 ## Next
