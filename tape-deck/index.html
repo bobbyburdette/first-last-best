@@ -570,43 +570,70 @@ const title=()=>{
 };
 const fit=(el,s,max,w)=>{el.textContent=s;el.setAttribute('font-size',max);const l=el.getComputedTextLength();if(l>w)el.setAttribute('font-size',max*w/l)};
 function dial(){const w=$('dial').clientWidth,x=y=>24+(y-1964)/31*(w-48);let s='';for(let y=1964;y<=1995;y++){const big=y===1964||y%5===0;s+=`<path d="M${x(y)} 0v${big?22:12}" stroke="#26272b" stroke-width="${big?2.500:1.200}"/>`;if(big)s+=y===1964?`<text x="8" y="38">Any</text>`:y===1965?'':`<text x="${x(y)}" y="38" text-anchor="middle">${"'"+String(y).slice(2)}</text>`}$('scale').innerHTML=s;const nx=x(year),o=$('yo');$('needle').style.left=nx+'px';o.textContent=year===1964?'Any year':year;const ow=o.offsetWidth;o.style.left=(nx+32+ow>w-6?nx-ow-32:nx+32)+'px';$('year').setAttribute('aria-valuetext',o.textContent)}
-// Both decorative needles follow one slow swell, with a little stereo variation.
-const meterArms = [...document.querySelectorAll('.panel .arm')];
+// A decorative stereo level drives two damped movements while the tape plays.
 const restAngle = -49;
-const needleAngles = meterArms.map(() => restAngle);
+const meters = [...document.querySelectorAll('.panel .arm')].map(arm => ({
+ arm, angle: restAngle, velocity: 0
+}));
 let meterFrame = 0;
 let previousFrame = 0;
-let meterTime = 0;
+let phraseTime = 0;
+let accentTime = 0;
+let baseLevel = 0;
+let accent = 0;
+let balance = 0;
 
 function updateMeters() {
  if (document.hidden || calm.matches) {
   cancelAnimationFrame(meterFrame);
   meterFrame = 0;
-  needleAngles.fill(restAngle);
-  meterArms.forEach(arm => arm.style.removeProperty('transform'));
- } else if (!meterFrame && (on && sounding || needleAngles.some(angle => angle !== restAngle))) {
+  for (const meter of meters) {
+   meter.angle = restAngle;
+   meter.velocity = 0;
+   meter.arm.style.removeProperty('transform');
+  }
+ } else if (!meterFrame && on && sounding) {
   previousFrame = performance.now();
   meterFrame = requestAnimationFrame(moveNeedles);
  }
 }
 
 function moveNeedles(now) {
- const elapsed = Math.min((now - previousFrame) / 1000, 0.05);
+ const elapsed = Math.max(0, Math.min((now - previousFrame) / 1000, 0.05));
  previousFrame = now;
- meterTime += elapsed;
- const swell = 13 * Math.sin(meterTime * 2.8) + 6 * Math.sin(meterTime * 4.3);
- meterArms.forEach((arm, channel) => {
-  const target = on && sounding ? swell + 4 * Math.sin(meterTime * 5 + channel) : restAngle;
-  const angle = needleAngles[channel];
-  const response = target > angle ? 0.17 : 0.26;
-  const next = target + (angle - target) * Math.exp(-elapsed / response);
-  needleAngles[channel] = Math.abs(next - restAngle) < 0.05 ? restAngle : next;
-  arm.style.transform = `rotate(${needleAngles[channel]}deg)`;
- });
- meterFrame = 0;
- if (on && sounding || needleAngles.some(angle => angle !== restAngle)) {
-  meterFrame = requestAnimationFrame(moveNeedles);
+ const playing = on && sounding;
+ if (playing) {
+  phraseTime -= elapsed;
+  accentTime -= elapsed;
+  if (phraseTime <= 0) {
+   phraseTime = 0.9 + Math.random() * 2.4;
+   baseLevel = -18 + 34 * Math.random();
+  }
+  if (accentTime <= 0) {
+   accentTime = 0.22 + Math.random() * 0.54;
+   accent = 4 + 18 * Math.random();
+   balance = 8 * (Math.random() - 0.5);
+  }
+  accent *= Math.exp(-elapsed / 0.24);
  }
+ for (const [channel, meter] of meters.entries()) {
+  const target = playing ? baseLevel + accent + (channel ? balance : -balance) : restAngle;
+  // Exact critically damped spring step. A new accent changes the force
+  // on the pointer while its angle and velocity carry through continuously.
+  const rate = target > meter.angle ? 17 : 12;
+  const offset = meter.angle - target;
+  const slope = meter.velocity + rate * offset;
+  const decay = Math.exp(-rate * elapsed);
+  meter.angle = target + (offset + slope * elapsed) * decay;
+  meter.velocity = (meter.velocity - rate * slope * elapsed) * decay;
+  if (!playing && Math.abs(meter.angle - restAngle) < 0.03 && Math.abs(meter.velocity) < 0.3) {
+   meter.angle = restAngle;
+   meter.velocity = 0;
+  }
+  meter.arm.style.transform = `rotate(${meter.angle}deg)`;
+ }
+ meterFrame = playing || meters.some(meter => meter.angle !== restAngle)
+  ? requestAnimationFrame(moveNeedles) : 0;
 }
 
 function paint(){updateMeters();tell();const c=cur(),[kn,kc,ki]=c?KIND[c.k]:['','#55565c',1];$('deck').classList.toggle('playing',on&&sounding);$('deck').style.setProperty('--k',kc);
