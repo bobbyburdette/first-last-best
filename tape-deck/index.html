@@ -147,6 +147,8 @@ li .now{background:#203957;box-shadow:inset 4px 0 #d84428;padding-left:11px}
 .card{clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%,0 10px)}
 .artist{font:bold 12px monospace;letter-spacing:2px;text-transform:uppercase}
 .artist span{color:#b23e2d}
+.back{display:flex;align-items:center;width:max-content;min-height:44px;margin:-12px 0 2px;font:bold 13px monospace;color:#1b3864;text-underline-offset:4px}
+.back[hidden]{display:none}
 .stock{position:absolute;right:var(--pad);top:19px;font:bold italic 26px Georgia;line-height:1;text-align:center;border:2px solid;padding:4px 6px;color:#963923;transform:rotate(2deg)}
 .stock small{display:block;font:bold 12px monospace;letter-spacing:.6px;margin-top:4px}
 .card h2{font-size:clamp(37px,4.1vw,49px);margin:7px 88px 2px 0;border-bottom:1px solid #9d9c92;transform:rotate(-1deg)}
@@ -406,6 +408,7 @@ li .now{background:#203957;box-shadow:inset 4px 0 #d84428;padding-left:11px}
  <div class="pre" id="pre" role="group" aria-label="Stations"></div><p id="guide" aria-live="polite"></p></div>
 </section>
 <section class="card" aria-label="Track list"><div class="flap">
+ <a class="back" id="back" hidden></a>
  <div class="artist">Grateful Dead <span>✦</span> Live Tapes</div>
  <h2 id="ct"></h2><div class="stock">C–90<small>2 × 45 MIN</small></div>
  </div>
@@ -449,6 +452,10 @@ if(requestSong||requestShow){
  for(const k of order){
   opening=options.find(r=>ST[k].f(r));
   if(opening){year=+opening.d.slice(0,4);st=k;break}
+ }
+ // Sent here from a song page: keep a way back to that song's comparison, whatever the tape is playing now.
+ if(opening&&params.get('song')==='dark-star'){
+  $('back').hidden=false;$('back').href='/song/'+opening.g+'/';$('back').textContent='← Back to '+opening.n;
  }
  if(!opening){
   const note=$('arrival');
