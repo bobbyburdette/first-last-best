@@ -25,6 +25,16 @@ The page now needs a web server, because it fetches this file. From the repo roo
 - **Lost signal:** retry the same tape once from the same spot, then move along the tape. After three tapes in a row fail, or the tape runs out, go back to where the music stopped, pause and say so. Play tries again.
 - `claim()` and the `document.hidden` path in `swap()` were worked out on a real iPhone. Don't change them without testing on one.
 
+## Dark Star pilot (draft, not live)
+
+- The Veneta Best card on `/song/dark-star/` links to `/tape-deck/?song=dark-star&show=1972-08-27&station=best` (`deckLinkHTML` in `app.js`). That performance is cued first on Side A, paused.
+- On any visit with `?song=dark-star`, the J-card shows "← Back to Dark Star" (`#back`). It keeps pointing to that song page while the tape advances.
+- Before adding other songs:
+  - Make the match strict. Today a wrong `station` falls back to another one, and a wrong `show` cues an unrelated tape under a "No tape match" note.
+  - Longest picks have no station: all 15 are under the 12 minutes that Long Jams needs.
+  - Firsts and lasts with no tape: use the date of the stand-in tape (`date`), not `documented`.
+  - Some years have only one or two picks for a station.
+
 ## Changes
 
 - 2026-12-30, Claude: the dial now goes from "Any" straight to 1966. No tape in `deck.json` is older than that, so 1965 was always empty. In the script, year 1965 is now the "any year" stop (it was 1964).

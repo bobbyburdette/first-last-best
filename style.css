@@ -510,10 +510,16 @@ a.song-button{text-decoration:none;color:inherit}
 .is-page .song-detail{padding-top:16px}
 }
 
+/* Dark Star pilot: the Tape Deck link under the Play buttons */
+.deck-link{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:10px;padding:8px 12px;border:1px solid #2b2d2e;border-radius:3px;color:#212223;font:700 14px/1.2 var(--mono);text-decoration:none}
+.tape .deck-link:focus-visible{outline-color:#212223}
+@media(hover:hover){.deck-link:hover{background:#0000000f}}
+
 /* Tape cards on phones: Play comes right after the tape; the notes and tape details follow */
 @media (max-width:650px){
 .tape>.tape-actions{order:1;margin:0 0 18px;flex-direction:row;flex-wrap:nowrap;gap:8px}
 .tape>.tape-actions button{flex:1 1 auto;width:auto;min-width:0;padding:0 8px;font-size:13px;white-space:nowrap}
+.tape>.deck-link{order:1;margin:-8px 0 18px}
 .tape>.tape-note,.tape>.tape-info{order:2}
 .tape>.runners-up{order:3}
 .tape>.source-links{order:4}
