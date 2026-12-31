@@ -510,12 +510,51 @@ a.song-button{text-decoration:none;color:inherit}
 .is-page .song-detail{padding-top:16px}
 }
 
-/* Tape cards on phones: Play comes right after the tape; the notes and tape details follow */
+/* Tape shelf (phones): the three tapes stack up so they all fit on one screen. Tap one to play it; its notes, full show
+   and links are behind Details. Wider screens keep the full cards */
+.shelf,.tape-body{display:contents}
+.shelf-ico,.shelf-time,.shelf-hit,.shelf-under,.shelf-switch{display:none}
 @media (max-width:650px){
-.tape>.tape-actions{order:1;margin:0 0 18px;flex-direction:row;flex-wrap:nowrap;gap:8px}
-.tape>.tape-actions button{flex:1 1 auto;width:auto;min-width:0;padding:0 8px;font-size:13px;white-space:nowrap}
-.tape>.tape-note,.tape>.tape-info{order:2}
-.tape>.runners-up{order:3}
-.tape>.source-links{order:4}
+#detail:has(>.cards){display:flex;flex-direction:column}
+#detail:has(>.cards)>.song-top,#detail:has(>.cards)>.song-top>div{display:contents}
+#detail:has(>.cards) :is(.song-links,.song-credits,.plays,.caveat){order:1}
+#detail:has(>.cards) .song-kicker{display:none}
+#detail:has(>.cards)>.cards{margin:8px 0;gap:6px}
+.cards>.tape{display:block;padding:0;margin:0;background:none;border:0;box-shadow:none;overflow:visible}
+.tape .shelf{display:block;position:relative;padding:0 10px 10px;border-radius:4px;background:var(--accent);overflow:hidden}
+.shelf .tape-band{height:54px;min-height:0;margin:0;padding:0 0 0 32px;justify-content:center;background:none;overflow:visible}
+.shelf .tape-band .tape-band-title,.shelf .tape-band .tape-band-title.is-long{font-size:30px;line-height:1;letter-spacing:-.5px;white-space:nowrap}
+.shelf .tape-band .tape-band-title.is-long{font-size:22px}
+.shelf .tb-song{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.shelf .tape-band::after{width:88px;height:88px;right:54px;top:32px;opacity:.4}
+.is-started .shelf .tape-band::after,.shelf .tape-band:has(.is-long)::after{display:none}
+.shelf .cassette-spine{margin:0;max-width:none}
+.shelf-ico,.shelf-time{position:absolute;top:0;height:54px;display:flex;align-items:center;color:#141414}
+.shelf-ico{left:8px}.shelf-ico .ui-icon{width:26px;height:26px;margin:0}
+.shelf-time{right:10px;font:600 15px var(--mono)}
+.tape .shelf-hit,.tape .shelf-hit:hover:not(:disabled){display:block;position:absolute;inset:0;width:100%;height:100%;align-self:stretch;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:4px;background:none;box-shadow:none;z-index:2}
+.tape .shelf-hit:focus-visible{outline:3px solid #141414;outline-offset:-5px}
+.shelf-under{display:flex;align-items:center;gap:12px;height:32px}
+.shelf-scale{flex:1;min-width:0}
+.shelf-scale span{display:block;height:8px;border-radius:4px;overflow:hidden;background:color-mix(in srgb,var(--accent) 34%,#000)}
+.shelf-scale i{display:block;width:0;height:100%;background:var(--accent)}
+.tape .shelf-more,.tape .shelf-more:hover:not(:disabled){width:auto;min-width:0;min-height:40px;align-self:center;margin:0;padding:0 2px 0 12px;border:0;background:none;box-shadow:none;color:#d5d2c8;font:500 15px 'DM Sans',sans-serif;text-decoration:underline;text-underline-offset:4px}
+.tape .shelf-more:focus-visible{outline-color:#fff}
+.cards .doc-note{margin:0 0 8px;color:#d5d2c8}.cards .doc-note a{color:inherit;font-size:13px}
+.tape-body{display:none}
+.is-open .tape-body{display:flex;flex-direction:column;margin:2px 0 10px;padding:14px 12px;border-radius:4px;background:#d7ccb8}
+.tape-body .tape-actions{order:1;margin:0 0 14px}
+.tape-body .tape-actions [data-play]:not(:disabled){display:none}
+.tape-body .tape-actions button{flex:1}
+.tape-body :is(.tape-note,.tape-info){order:2}
+.tape-body .runners-up{order:3}
+.tape-body .source-links{order:4}
+.is-page:has(.cards .shelf-hit) .player.is-idle:not(:has(#resume)){display:none}
+.has-shelf .shelf-switch{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;flex:0 0 100%}
+.has-shelf :is(.now,.now-art){display:none}
+.shelf-switch button{height:46px;padding:0;border:1px solid var(--line);border-radius:4px;background:none;color:var(--c);font:700 17px var(--display);white-space:nowrap}
+.shelf-switch small{font:500 14px var(--mono)}
+.shelf-switch .first{--c:var(--accent-1)}.shelf-switch .last{--c:var(--accent-3)}.shelf-switch .best{--c:var(--accent-2)}
+.shelf-switch [aria-pressed=true]{background:var(--c);border-color:var(--c);color:#141414}
 }
-@media (max-width:350px){.tape>.tape-actions{flex-wrap:wrap}}
+@media (max-width:365px){.shelf-switch button{font-size:15px}.shelf .tape-band .tape-band-title{font-size:27px}}

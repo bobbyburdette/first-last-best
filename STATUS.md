@@ -2,7 +2,7 @@
 
 Where the project stands. Read this first in any session; update it before finishing one. This file is public (GitHub Pages serves it), so no traffic numbers, growth plans or personal details here. Those go in `GROWTH.md` in the private archive repo.
 
-_Updated 2026-12-30_
+_Updated 2026-12-31_
 
 ## The pieces
 
@@ -22,6 +22,8 @@ The repos stay separate on purpose: each site deploys from its own `main`. The V
 
 ## In progress
 
+- Tape shelf (branch `claude/tape-shelf`, draft pull request, not merged): on phones, song pages show the three tapes stacked on one screen. Tap one to play it, a bar shows its length next to the others, and First / Last / Best buttons in the player switch between them and remember each tape's place. Notes, full show and links are behind Details. Wider screens are unchanged. Code: "tape shelf" in `app.js` and `style.css`. It takes the place of Codex's comparison panel (`codex/song-comparison`), which the owner decided against. Needs a real iPhone test.
+- To check: four songs whose "Longest" pick is shorter than their own first or last tape (Good Time Blues, Been All Around This World, You Ain't Woman Enough, Silver Threads And Golden Needles).
 - Tape Deck redesign (Codex's design, Claude's playback and data): merged to `main` on 2026-12-30 in pull requests 3 and 4, for the unlisted page `/tape-deck/`. Details in `tape-deck/README.md`. The owner confirmed on a real iPhone that the lock screen works, the next song starts while locked, and it recovers from lost signal. Pull request 9 (merged 2026-12-30) removed the VU meters and added the Select-O-Matic nameplate; the owner confirmed the lock screen and nameplate on a real iPhone. Next: Codex handles the cassette's bolt art before the page is shared.
 - GitHub Pages publishing stalled on 2026-12-30: jobs sat in the queue without starting. If a merge doesn't show up on the site, check the newest "pages build and deployment" run.
 
