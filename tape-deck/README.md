@@ -27,7 +27,7 @@ The page now needs a web server, because it fetches this file. From the repo roo
 
 ## Changes
 
-- Removed the two decorative VU meters and their needle animation. The First Last Best Select-O-Matic nameplate uses chrome script with a red, amber and blue underline. The WebP is original generated artwork. A compact header links back to First Last Best and identifies the page as Tape Deck.
+- Removed the two decorative VU meters and their needle animation. The First Last Best Select-O-Matic nameplate uses chrome script with a red, amber and blue underline. The WebP is original generated artwork. The First Last Best logo links home from the compact header beside the Tape Deck title.
 
 ### 2026-12-30, Claude, on top of Codex's redesign (pull request 3)
 
