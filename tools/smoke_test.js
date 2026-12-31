@@ -65,7 +65,7 @@ server.listen(0, async () => {
     await go('/show/1976-10-09/'); await p.waitForSelector('.sl-row');
     check('multi-tape setlist', (await p.locator('.sl-src').count()) > 0 && (await p.locator('.sl-row.is-missing').count()) === 0);
 
-    await go('/song/dark-star/'); await p.locator('.tape.best [data-play-show]').click(); await wait(1200);
+    await go('/song/dark-star/'); await p.click('.tape.best .shelf-more'); await p.locator('.tape.best [data-play-show]').click(); await wait(1200);
     check('Play Full Show goes to the show page', at() === '/show/1972-08-27/' && (await p.textContent('#now-type')) === 'FULL SHOW · 8.27.72'
       && (await p.getAttribute('#now-type', 'href')) === '/show/1972-08-27/');
     await p.goBack(); await wait(); check('back from show', (await h2()) === 'Dark Star');
@@ -73,6 +73,13 @@ server.listen(0, async () => {
     await go('/'); await p.fill('#search', '7/7/89'); await wait(600); await p.press('#search', 'Enter'); await wait();
     check('search by date', at() === '/show/1989-07-07/');
     await p.fill('#search', 'pittsburgh'); await wait(600); check('search by city', (await p.locator('.show-button').count()) > 5);
+
+    await go('/song/dark-star/');
+    check('tape shelf: all three tapes fit on the first screen', await p.evaluate(() => document.querySelectorAll('.shelf-hit').length === 3 && document.querySelector('.tape.best .shelf').getBoundingClientRect().bottom < innerHeight));
+    await p.click('.tape.last .shelf-hit'); await wait(300);
+    check('tape shelf: tap a tape, switch in the player', (await p.locator('.shelf-switch button:visible').count()) === 3 && (await p.getAttribute('.shelf-switch .last', 'aria-pressed')) === 'true');
+    await p.click('.shelf-switch .first'); await wait(300);
+    check('tape shelf: switch to another tape', (await p.getAttribute('.shelf-switch .first', 'aria-pressed')) === 'true' && (await p.getAttribute('#audio', 'src')).includes('gd68-01-17'));
 
     await go('/song/slipknot/'); check('song with a Longest card', (await h2()) === 'Slipknot!' && (await p.textContent('.tape.best .tape-band-title')).includes('The Longest'));
     await go('/song/bertha/'); check('song credits and lyrics link', (await p.textContent('.song-credits')).includes('Robert Hunter') && (await p.getAttribute('a[aria-label="Lyrics on dead.net"]', 'href')) === 'https://www.dead.net/song/bertha');
