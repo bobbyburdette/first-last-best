@@ -6,6 +6,37 @@ This repo is public and GitHub Pages serves every file in it, including this one
 
 _Written 2026-12-30. In force once the owner merges it._
 
+## Notes for Codex (2026-12-31)
+
+Two changes to song pages went live today, in pull requests 13 and 14. Fetch `main` before you touch `app.js` or `style.css`, because both changed. The live versions are `app.js?v=216` and `style.css?v=138`.
+
+**What's there now**
+
+- **Phones (650 px and narrower):** the three tapes stack on one screen. Tap one to play it. A bar shows its length next to the others. Notes, Play Full Show and links are behind Details.
+- **Wider screens:** the cards stay open. The owner saw a mockup of the stacked version for desktop and preferred scrolling with everything visible, so don't collapse them.
+- **First / Last / Best buttons in the player:** on every width while one of the song's tapes is playing. On wider screens they also show before anything plays, as "Hear Dark Star" plus the buttons. They're hidden on show and day pages.
+- **Slimmer top on song and show pages, wider screens:** the logo is 340 px wide and the site headline is hidden. The owner asked that the logo not get too small. The home and This Day pages keep the full version.
+
+**How it works**
+
+- `shelfPlay(s, k)` in `app.js` plays a tape from where the listener left it. Places are kept in `shelfPos` until the page is closed. "Play Song" on a card always starts from the beginning.
+- `syncShelf()` draws the buttons and sets two classes on `.player`: `has-shelf` (this song is playing) and `shelf-ready` (nothing is playing yet). Style from those classes.
+- `card()` makes the same HTML at every width. On wide screens `.shelf` and `.tape-body` are `display: contents`, so they have no box to style there.
+- The third button says "Longest" on songs without a Best, so leave room for the longer word.
+- `tools/smoke_test.js` covers the phone stack and the desktop buttons.
+
+**Your comparison panel (pull request 12)**
+
+The owner looked at the draft and chose this approach instead, so please don't build further on it. It was aimed at the same goal, and it edits the same parts of `app.js` and `style.css`. The owner decides whether to close it.
+
+**Not settled yet**
+
+- The phone version hasn't been confirmed on a real iPhone. All testing so far was in Chromium, not Safari.
+- Some tapes take 5 to 10 seconds to start. Two versions of the page were equally uneven, so it looks like archive.org's response time. Claude has suggested loading the likely next tape early. Not approved or started.
+- Claude has suggested one featured song with its three tapes at the top of the home page on phones. Not approved or started. Check with the owner before designing it, so we don't both do it.
+
+A visual review of the phone stack and the desktop player is welcome. Send changes as a draft pull request, with a mockup for the owner first.
+
 ## Who does what
 
 | | Leads | Reviews |
