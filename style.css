@@ -514,6 +514,13 @@ a.song-button{text-decoration:none;color:inherit}
    and links are behind Details. Wider screens keep the full cards */
 .shelf,.tape-body{display:contents}
 .shelf-ico,.shelf-time,.shelf-hit,.shelf-under,.shelf-switch{display:none}
+/* First / Last / Best in the player, on every screen size */
+.has-shelf .shelf-switch{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(max-content,1fr);gap:6px}
+.shelf-switch button{height:46px;padding:0 8px;border:1px solid var(--line);border-radius:4px;background:none;color:var(--c);font:700 17px var(--display);white-space:nowrap;cursor:pointer}
+.shelf-switch small{font:500 14px var(--mono)}
+.shelf-switch .first{--c:var(--accent-1)}.shelf-switch .last{--c:var(--accent-3)}.shelf-switch .best{--c:var(--accent-2)}
+.shelf-switch [aria-pressed=true]{background:var(--c);border-color:var(--c);color:#141414}
+@media(hover:hover){.shelf-switch button:not([aria-pressed=true]):hover{border-color:var(--c)}}
 @media (max-width:650px){
 #detail:has(>.cards){display:flex;flex-direction:column}
 #detail:has(>.cards)>.song-top,#detail:has(>.cards)>.song-top>div{display:contents}
@@ -550,11 +557,24 @@ a.song-button{text-decoration:none;color:inherit}
 .tape-body .runners-up{order:3}
 .tape-body .source-links{order:4}
 .is-page:has(.cards .shelf-hit) .player.is-idle:not(:has(#resume)){display:none}
-.has-shelf .shelf-switch{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;flex:0 0 100%}
+.has-shelf .shelf-switch{flex:0 0 100%}
 .has-shelf :is(.now,.now-art){display:none}
-.shelf-switch button{height:46px;padding:0;border:1px solid var(--line);border-radius:4px;background:none;color:var(--c);font:700 17px var(--display);white-space:nowrap}
-.shelf-switch small{font:500 14px var(--mono)}
-.shelf-switch .first{--c:var(--accent-1)}.shelf-switch .last{--c:var(--accent-3)}.shelf-switch .best{--c:var(--accent-2)}
-.shelf-switch [aria-pressed=true]{background:var(--c);border-color:var(--c);color:#141414}
 }
 @media (max-width:365px){.shelf-switch button{font-size:15px}.shelf .tape-band .tape-band-title{font-size:27px}}
+
+/* Song and show pages on wider screens: a smaller logo and no site headline, so the first card is in view.
+   The cards stay open, and the player gets the First / Last / Best switch */
+@media (min-width:651px){
+.is-page header{padding:0;min-height:0}
+.is-page .brand-logo{width:340px}
+.is-page main{position:relative}
+.is-page .intro{padding:0;margin:0;border:0;min-height:0}
+.is-page .intro :is(h1,.site-line),.is-page .intro-sub,.is-page .intro .eyebrow{display:none}
+.is-page .intro-top{position:absolute;right:0;top:-52px;margin:0}
+.has-shelf .now-art{order:1}.has-shelf .now{order:2;flex:1 1 150px;min-width:0}
+.has-shelf .shelf-switch{order:3;flex:0 0 324px}
+.has-shelf .audio-controls{order:4}
+}
+@media (min-width:651px) and (max-width:900px){.is-page header{justify-content:flex-start}}
+@media (min-width:901px) and (max-width:1200px){.player.has-shelf{flex-wrap:wrap;gap:9px 14px}.has-shelf .audio-controls{flex:0 0 100%}}
+@media (min-width:1201px){.has-shelf .now{flex:0 1 230px}.has-shelf .audio-controls{flex:1 1 300px}}
