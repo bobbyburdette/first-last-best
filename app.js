@@ -52,7 +52,125 @@ const reportHref=name=>{const to=['mountaineerbob','gmail.com'].join('@');const 
 let tracking=false;function track(path,title){if(!tracking)return;try{window.goatcounter?.count?.({path,title,event:true})}catch{}}
 function creditsHTML(s){const c=s.credits;if(!c?.writers)return '';const m=(c.release||'').match(/^(.*), (\d{4})$/);
  return `<p class="song-credits">Written by ${escapeHTML(c.writers.replace(/\s*\/\s*/g,', '))}${m?` <span aria-hidden="true">/</span> First released on <i>${escapeHTML(m[1])}</i>, <span class="nw">${m[2]}`:'<span class="nw">'} <a href="${escapeHTML(c.source)}" target="_blank" rel="noopener" aria-label="Credits source: Grateful Dead Family Discography">${icon('external')}</a></span></p>`}
-function selectSong(name,updateURL=true){const s=songs.find(s=>s.name===name);if(!s)return false;const dsb=$('#day-shows-box');if(dsb){dsb.hidden=true;dsb.innerHTML=''}document.body.classList.remove('is-day');selected=s;renderList();$('#detail').innerHTML=`<div class="song-top"><div><p class="song-kicker">THE GRATEFUL DEAD</p><h2 class="detail-title">${escapeHTML(s.name)}</h2><p class="song-meta">${realDate(s,'first')?.slice(0,4)||'?'}—${realDate(s,'last')?.slice(0,4)||'?'} <span aria-hidden="true">/</span> ${s.kind==='sequence'?'Complete live sequence':s.played?s.played+(s.played===1?' show':' shows'):s.teased?'Teased '+s.teased+' times':s.first?.label?.includes('Tease')?'Teased, never played in full':'Performance research pending'}</p><p class="song-links">${s.kind==='sequence'?`<a href="${escapeHTML(s.history)}" target="_blank" rel="noopener">Sequence ranking ${icon('external')}</a>`:`<button type="button" class="history-jump" id="history-jump" hidden>History${icon('next')}</button>`}${s.lyrics?`<a href="${escapeHTML(s.lyrics)}" target="_blank" rel="noopener" aria-label="Lyrics on dead.net">Lyrics${icon('external')}</a>`:''}</p>${creditsHTML(s)}</div></div><div class="cards">${['first','last','best'].map((k,i)=>s[k]||k!=='best'?card(s,k,i):'').join('')}</div><section class="plays" id="plays" aria-label="Every ${escapeHTML(s.name)}" hidden></section><p class="caveat">${s.kind==='sequence'?'First and last refer to the complete sequence in order, not the individual songs. “Best” uses HeadyVersion’s separate sequence ranking.':(!s.best?'First and last are documented dates, not always surviving tapes. This song was only ever teased, so it has no best or longest version.':isLongest(s)?'First and last are documented dates, not always surviving tapes. This song doesn’t have enough HeadyVersion votes yet to name a fan favorite, so the third tape is its longest version on tape.':'First and last are documented dates, not always surviving tapes. “Best” follows HeadyVersion’s individual-song votes. Linked sequence rankings are separate.')} Votes are a dated snapshot, not a universal verdict. <button type="button" id="explain" data-open-method aria-haspopup="dialog" aria-controls="method">How picks work ${icon('info')}</button></p><p class="caveat report-line">Something wrong? <a class="report-link" href="${escapeHTML(reportHref(s.name))}">Report a mistake</a></p>`;$('#detail').querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{queue=[];playHistory=[];play(s,b.dataset.play)});$('#detail').querySelectorAll('[data-play-show]').forEach(b=>b.onclick=()=>openShow(s[b.dataset.playShow].date,true,true));$('#detail').querySelectorAll('[data-show-link]').forEach(a=>a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();openShow(a.dataset.showLink,true)});$('#detail').querySelectorAll('[data-play-runner]').forEach(b=>b.onclick=()=>{queue=[];playHistory=[];const ri=Number(b.dataset.playRunner);play(s,'best',0,null,null,s.best.runnersUp[ri])});fillPlays(s);if(updateURL)history.replaceState(null,'',songPath(s));track('song/'+s.name,s.name);return true}
+/* The comparison owns the view. The player can attach a request handler and
+   supply a snapshot keyed by first, last and best (also used for Longest). */
+let comparisonObserver;
+let comparisonRequest;
+const comparisonLabels = { first: 'First', last: 'Last', best: 'Best' };
+const comparisonHooks = { 'dark-star': 'From under five minutes to over half an hour.' };
+
+function comparisonRow(song, key) {
+ const pick = song[key];
+ const hasTape = playable(pick);
+ const kind = key === 'best' && isLongest(song) ? 'Longest' : comparisonLabels[key];
+ const knownDate = realDate(song, key);
+ const tapeDate = pick?.date || knownDate;
+ const hasStandIn = key !== 'best' && hasTape && knownDate && knownDate !== tapeDate;
+ const venue = pick?.venueName || pick?.venue?.split(' - ')[0];
+ const duration = hasTape ? pick.duration?.replace(/^0+(?=\d:)/, '') : '';
+ return { key, kind, hasTape, tapeDate, hasStandIn, knownDate, venue, duration };
+}
+
+function comparisonAction(row, compact) {
+ const {key, kind, hasTape} = row;
+ const label = hasTape ? 'View ' + kind + ' tape' : kind + ': No tape available';
+ return `<button type="button" class="${compact ? 'comparison-shortcut' : 'comparison-action'}"
+  data-comparison-pick="${key}" data-kind="${kind}" data-state="${hasTape ? 'details' : 'unavailable'}"
+  aria-label="${label}"${hasTape ? '' : ' disabled'}>
+  ${compact ? `<span class="comparison-shortcut-name">${kind}</span>` : ''}
+  <span class="comparison-action-icon" aria-hidden="true"></span>
+  ${compact ? '<span class="comparison-shortcut-state"></span>' : ''}
+ </button>`;
+}
+
+function songComparison(song, hook = '') {
+ const rows = ['first', 'last', 'best'].map(key => comparisonRow(song, key));
+ return `<section class="song-comparison" data-comparison-song="${escapeHTML(slug(song.name))}" aria-labelledby="comparison-title">
+  <h3 id="comparison-title">Compare versions</h3>
+  ${hook ? `<p class="comparison-hook">${escapeHTML(hook)}</p>` : ''}
+  <ul class="comparison-list">${rows.map(row => `<li class="comparison-row comparison-${row.key}" data-comparison-row="${row.key}">
+   <strong class="comparison-kind">${row.kind}</strong>
+   <div class="comparison-recording">
+    ${row.tapeDate ? `<time datetime="${escapeHTML(row.tapeDate)}">${row.hasStandIn ? 'Tape: ' : ''}${date(row.tapeDate)}</time>` : '<span>Date unverified</span>'}
+    ${row.venue ? `<span class="comparison-venue">${escapeHTML(row.venue)}</span>` : ''}
+    ${row.hasStandIn ? `<span class="comparison-note">${row.kind} documented: ${date(row.knownDate)}. No tape from that show.</span>` : ''}
+    <span class="comparison-status" role="status">${row.hasTape ? '' : 'No tape available'}</span>
+   </div>
+   ${row.duration ? `<span class="comparison-duration">${escapeHTML(row.duration)}</span>` : ''}
+   ${row.hasTape ? comparisonAction(row, false) : ''}
+  </li>`).join('')}</ul>
+  <div class="comparison-strip" role="group" aria-label="Compare ${escapeHTML(song.short || song.name)}" hidden>
+   ${rows.map(row => `<div class="comparison-${row.key}">${comparisonAction(row, true)}</div>`).join('')}
+  </div>
+ </section>`;
+}
+
+function mountSongComparison(song) {
+ const panel = $('.song-comparison');
+ const strip = panel.querySelector('.comparison-strip');
+ comparisonObserver?.disconnect();
+ comparisonObserver = new IntersectionObserver(([entry]) => {
+  strip.hidden = entry.boundingClientRect.bottom > 0;
+ });
+ comparisonObserver.observe(panel);
+ panel.addEventListener('click', event => {
+  const control = event.target.closest('[data-comparison-pick]');
+  if (!control || control.disabled || control.getAttribute('aria-disabled') === 'true') return;
+  if (comparisonRequest) {
+   comparisonRequest({ song, key: control.dataset.comparisonPick,
+    action: control.dataset.state === 'playing' ? 'pause' : 'play' });
+   return;
+  }
+  // Until the playback integration lands, lead to the existing tape controls.
+  const tape = document.querySelector(`.cards > .tape.${control.dataset.comparisonPick}`);
+  const playButton = tape?.querySelector('.tape-actions [data-play]');
+  if (playButton) {
+   playButton.focus({preventScroll:true});
+   playButton.scrollIntoView({block:'center'});
+  }
+ });
+ updateSongComparison(slug(song.name));
+ document.dispatchEvent(new CustomEvent('songcomparisonrender', {detail:{song}}));
+}
+
+function connectSongComparison(onRequest) {
+ comparisonRequest = onRequest;
+ if (selected) updateSongComparison(slug(selected.name));
+}
+
+function updateSongComparison(songSlug, states = {}) {
+ const panel = $('.song-comparison');
+ if (!panel || panel.dataset.comparisonSong !== songSlug) return;
+ for (const key of ['first', 'last', 'best']) {
+  const row = panel.querySelector(`[data-comparison-row="${key}"]`);
+  const controls = panel.querySelectorAll(`[data-comparison-pick="${key}"]`);
+  if (controls[0]?.disabled) continue;
+  const { status, position } = states[key] || {};
+  const seconds = Math.floor(Number(position));
+  const resume = status === 'paused' && Number.isFinite(seconds) && seconds > 0;
+  const time = resume ? `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}` : '';
+  let state = comparisonRequest ? 'ready' : 'details';
+  if (comparisonRequest && status === 'playing') state = 'playing';
+  if (comparisonRequest && status === 'loading') state = 'loading';
+  if (comparisonRequest && resume) state = 'paused';
+  const kind = controls[0].dataset.kind;
+  const message = {playing:'Playing',loading:'Loading…',paused:`Resume at ${time}`}[state] || '';
+  const label = {ready:`Play ${kind}`,details:`View ${kind} tape`,playing:`Pause ${kind}`,
+   loading:`Loading ${kind}`,paused:`Resume ${kind} at ${time}`}[state];
+  const statusText = row.querySelector('.comparison-status');
+  if (statusText.textContent !== message) statusText.textContent = message;
+  for (const button of controls) {
+   button.dataset.state = state;
+   button.setAttribute('aria-label', label);
+   if (state === 'loading') button.setAttribute('aria-disabled', 'true');
+   else button.removeAttribute('aria-disabled');
+   const shortcutState = button.querySelector('.comparison-shortcut-state');
+   if (shortcutState) shortcutState.textContent = message;
+  }
+ }
+}
+
+function selectSong(name,updateURL=true){const s=songs.find(s=>s.name===name);if(!s)return false;const dsb=$('#day-shows-box');if(dsb){dsb.hidden=true;dsb.innerHTML=''}document.body.classList.remove('is-day');selected=s;renderList();$('#detail').innerHTML=`<div class="song-top"><div><p class="song-kicker">THE GRATEFUL DEAD</p><h2 class="detail-title">${escapeHTML(s.name)}</h2><p class="song-meta">${realDate(s,'first')?.slice(0,4)||'?'}—${realDate(s,'last')?.slice(0,4)||'?'} <span aria-hidden="true">/</span> ${s.kind==='sequence'?'Complete live sequence':s.played?s.played+(s.played===1?' show':' shows'):s.teased?'Teased '+s.teased+' times':s.first?.label?.includes('Tease')?'Teased, never played in full':'Performance research pending'}</p><p class="song-links">${s.kind==='sequence'?`<a href="${escapeHTML(s.history)}" target="_blank" rel="noopener">Sequence ranking ${icon('external')}</a>`:`<button type="button" class="history-jump" id="history-jump" hidden>History${icon('next')}</button>`}${s.lyrics?`<a href="${escapeHTML(s.lyrics)}" target="_blank" rel="noopener" aria-label="Lyrics on dead.net">Lyrics${icon('external')}</a>`:''}</p>${creditsHTML(s)}</div></div>${songComparison(s,comparisonHooks[slug(s.name)])}<div class="cards">${['first','last','best'].map((k,i)=>s[k]||k!=='best'?card(s,k,i):'').join('')}</div><section class="plays" id="plays" aria-label="Every ${escapeHTML(s.name)}" hidden></section><p class="caveat">${s.kind==='sequence'?'First and last refer to the complete sequence in order, not the individual songs. “Best” uses HeadyVersion’s separate sequence ranking.':(!s.best?'First and last are documented dates, not always surviving tapes. This song was only ever teased, so it has no best or longest version.':isLongest(s)?'First and last are documented dates, not always surviving tapes. This song doesn’t have enough HeadyVersion votes yet to name a fan favorite, so the third tape is its longest version on tape.':'First and last are documented dates, not always surviving tapes. “Best” follows HeadyVersion’s individual-song votes. Linked sequence rankings are separate.')} Votes are a dated snapshot, not a universal verdict. <button type="button" id="explain" data-open-method aria-haspopup="dialog" aria-controls="method">How picks work ${icon('info')}</button></p><p class="caveat report-line">Something wrong? <a class="report-link" href="${escapeHTML(reportHref(s.name))}">Report a mistake</a></p>`;$('#detail').querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{queue=[];playHistory=[];play(s,b.dataset.play)});$('#detail').querySelectorAll('[data-play-show]').forEach(b=>b.onclick=()=>openShow(s[b.dataset.playShow].date,true,true));$('#detail').querySelectorAll('[data-show-link]').forEach(a=>a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();openShow(a.dataset.showLink,true)});$('#detail').querySelectorAll('[data-play-runner]').forEach(b=>b.onclick=()=>{queue=[];playHistory=[];const ri=Number(b.dataset.playRunner);play(s,'best',0,null,null,s.best.runnersUp[ri])});mountSongComparison(s);fillPlays(s);if(updateURL)history.replaceState(null,'',songPath(s));track('song/'+s.name,s.name);return true}
 async function play(s,k,part=0,tracksOverride=null,showMeta=null,perfOverride=null){
  const p=perfOverride||s[k],tracks=tracksOverride||tracksFor(p);if(!tracks[part])return;if(part===0)track('play/'+s.name+'/'+k,s.name+' · '+k);
  const token=++playToken;$('.player').classList.remove('is-idle');audio.pause();playing={s,k,part,tracks,show:showMeta,perf:perfOverride};$('#resume')?.remove();
