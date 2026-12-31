@@ -1,6 +1,6 @@
 # Tape Deck
 
-`index.html` is the whole page: styles, artwork and script. Its songs come from `/deck.json`. Codex leads the design; Claude leads the data and playback.
+`index.html` contains the page styles, cassette artwork and script. The Chrome Script nameplate is in `select-o-matic-chrome.webp`. Its songs come from `/deck.json`. Codex leads the design; Claude leads the data and playback.
 
 ## Data: `/deck.json`
 
@@ -20,12 +20,14 @@ The page now needs a web server, because it fetches this file. From the repo roo
 ## How playback works
 
 - One `Audio` element. `cue(part, at)` is the only place that sets its `src`.
-- `on` means the listener wants music. `sounding` means music is really coming out, and drives the lamp, needles and reels.
+- `on` means the listener wants music. `sounding` means music is really coming out, and drives the play light and reels. They stop during pauses and buffering.
 - `pos` is the position in the whole pick, across all its files. Use `seekTo(seconds)` to move.
 - **Lost signal:** retry the same tape once from the same spot, then move along the tape. After three tapes in a row fail, or the tape runs out, go back to where the music stopped, pause and say so. Play tries again.
 - `claim()` and the `document.hidden` path in `swap()` were worked out on a real iPhone. Don't change them without testing on one.
 
 ## Changes
+
+- Removed the two decorative VU meters and their needle animation. The First Last Best Select-O-Matic nameplate uses chrome script with a red, amber and blue underline. The WebP is original generated artwork. The First Last Best logo links home from the compact header beside the Tape Deck title.
 
 ### 2026-12-30, Claude, on top of Codex's redesign (pull request 3)
 
