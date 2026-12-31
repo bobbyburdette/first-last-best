@@ -22,6 +22,7 @@ The repos stay separate on purpose: each site deploys from its own `main`. The V
 
 ## In progress
 
+- Phone home page (branch `claude/phone-home`, draft pull request, not merged): on phones, the home page opens on one well-known song a day with its three tapes on the first screen, then search, This Day and the list. "Another song" steps through the same 30 songs (`FEATURED` in `app.js`; the owner still has to approve the list). Wider screens are unchanged.
 - Codex: read "Notes for Codex" in `DEVELOPMENT.md` before changing song pages or the player.
 - Desktop switch (published 2026-12-31 in pull request 14): on screens wider than a phone, the cards stay open by the owner's choice. The player gets the First / Last / Best switch, shown before anything plays, and song and show pages get a smaller logo and no site headline so the first card is in view.
 - Tape shelf (published 2026-12-31 in pull request 13 so the owner can test it on a real iPhone; undo it if they don't like it): on phones, song pages show the three tapes stacked on one screen. Tap one to play it, a bar shows its length next to the others, and First / Last / Best buttons in the player switch between them and remember each tape's place. Notes, full show and links are behind Details. Wider screens are covered by the desktop switch above. Code: "tape shelf" in `app.js` and `style.css`. It takes the place of Codex's comparison panel (`codex/song-comparison`), which the owner decided against.

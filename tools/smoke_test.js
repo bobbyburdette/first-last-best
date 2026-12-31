@@ -36,6 +36,15 @@ server.listen(0, async () => {
 
   try {
     await go('/'); check('home opens a song', (await h2()).length > 0 && at() === '/');
+    check('home on a phone: a featured song and its three tapes on the first screen', await p.evaluate(() => document.querySelectorAll('.shelf-hit').length === 3 && document.querySelector('.tape.best .shelf').getBoundingClientRect().bottom <= innerHeight && document.querySelector('.feat').offsetHeight > 0));
+    const feat = () => p.textContent('.feat h2 span'), f1 = await feat(); await p.click('.feat button'); await wait(300);
+    const f2 = await feat(); check('home: Another song', f2 !== f1 && at() === '/');
+    check('home: every featured song has three tapes', await p.evaluate(() => FEATURED.every(n => { const s = songs.find(x => x.name === n); return s && ['first', 'last', 'best'].every(k => playable(s[k])) && new Set(['first', 'last', 'best'].map(k => s[k].date)).size === 3 })));
+    await p.click('.feat a'); await wait(); check('home: song name opens its page', (await h2()) === f2 && at().startsWith('/song/'));
+    await p.goBack(); await wait(); check('home: back to the same featured song', (await feat()) === f2 && at() === '/');
+    await p.fill('#search', 'pittsburgh'); await wait(500); check('home: search results come into view', await p.evaluate(() => { const r = document.querySelector('.show-button').getBoundingClientRect(); return r.top >= 0 && r.bottom < innerHeight / 2 }));
+    await p.fill('#search', ''); await wait(200);
+    await p.click('.home-day'); await wait(); check('home: this day', at() === '/this-day/');
     await go('/song/dark-star/'); check('song page', (await h2()) === 'Dark Star' && at() === '/song/dark-star/');
     check('song page on a phone starts with the song', await p.evaluate(() => document.querySelector('#detail .detail-title').getBoundingClientRect().top < 300 && !document.querySelector('#songs').offsetHeight));
     check('one headline: the song', await p.evaluate(() => [...document.querySelectorAll('h1')].map(e => e.textContent).join() === 'Dark Star'));

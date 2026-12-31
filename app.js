@@ -162,6 +162,13 @@ $('#sort').addEventListener('change',()=>{renderList();$('#songs').scrollTop=0})
 $('#search').addEventListener('input',renderList);
 // Count what kind of search people run (song, full date, month-day, year, state or place), never what they typed.
 let searchTimer=0,lastSearch='';$('#search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{const q=$('#search').value.trim();if(q.length<2)return;const pq=parseShowQuery(q),kind=pq?Object.keys(pq)[0]:'song';if(kind===lastSearch)return;lastSearch=kind;track('search/'+kind,'Search: '+kind)},1500)});$('#search').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const sh=showMatches();if(filtered().length)selectSong(filtered()[0].name);else if(sh?.length)showShow(sh[0].d);else return;setHeads();$('#detail .detail-title').setAttribute('tabindex','-1');$('#detail .detail-title').focus()});
+/* The home page on phones opens on one well-known song a day, tapes first. Every song here needs three different, complete tapes */
+const FEATURED=["Althea","Eyes Of The World","Sugaree","Jack Straw","Morning Dew","Shakedown Street","Bertha","Stella Blue","Bird Song","Deal","Scarlet Begonias","Wharf Rat","Friend Of The Devil","Estimated Prophet","Row Jimmy","Dark Star","Franklin's Tower","Loser","Ripple","Playin' In The Band","Brokedown Palace","He's Gone","Fire On The Mountain","Sugar Magnolia","Not Fade Away","Mississippi Half-Step","Ramble On Rose","Tennessee Jed","Touch Of Grey","Cassidy"];
+const phoneHome=matchMedia('(max-width:650px)');let homeSong=null;
+function homePick(){
+ if(!phoneHome.matches)return songs[Math.floor(Math.random()*songs.length)].name;
+ const list=FEATURED.filter(n=>songs.some(s=>s.name===n)),now=new Date();
+ return homeSong||(homeSong=list[Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5)%list.length])}
 function routeFromURL(initial){
  let p=location.pathname,h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}
  if(h){const s=songs.find(x=>x.name===h),np=h==='this-day'?DAY_PATH:h.startsWith('show-')?showPath(h.slice(5)):s?songPath(s):null;if(np){history.replaceState(null,'',np);p=np}}
@@ -173,11 +180,11 @@ function routeFromURL(initial){
  const s=m?.[1]==='song'&&songs.find(x=>slug(x.name)===m[2]);
  if(s)return selectSong(s.name,false);
  if(p!=='/')history.replaceState(null,'','/');
- selectSong((initial?null:dayReturn||selected)?.name||random(),false);
+ selectSong((initial||phoneHome.matches?null:dayReturn||selected)?.name||homePick(),false);
 }
 window.addEventListener('popstate',()=>routeFromURL(false));
 /* The logo goes home without reloading the page, so whatever is playing keeps playing */
-document.querySelector('a.brand')?.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();const q=$('#search');if(q&&q.value){q.value='';renderList()}history.pushState(null,'','/');selectSong(songs[Math.floor(Math.random()*songs.length)].name,false);window.scrollTo(0,0)});window.addEventListener('hashchange',()=>routeFromURL(false));
+document.querySelector('a.brand')?.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();const q=$('#search');if(q&&q.value){q.value='';renderList()}history.pushState(null,'','/');selectSong(homePick(),false);window.scrollTo(0,0)});window.addEventListener('hashchange',()=>routeFromURL(false));
 Promise.all([fetch('/songs.json?v=69').then(r=>{if(!r.ok)throw Error('Collection unavailable');return r.json()}),fetch('/tapes.json?v=15').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([data,t])=>{tapes=t||{};songs=data;routeFromURL(true);offerResume();tracking=true;if(document.modelContext?.registerTool){try{Promise.resolve(document.modelContext.registerTool({name:'select_grateful_dead_song',title:'Select a Grateful Dead song',description:'Search the collection and open one song’s first, last and HeadyVersion-favorite performances. Does not start audio.',inputSchema:{type:'object',properties:{name:{type:'string'}},required:['name'],additionalProperties:false},annotations:{readOnlyHint:false},execute(input){if(!input||typeof input.name!=='string')throw Error('A song name is required');const s=songs.find(s=>s.name.toLowerCase()===input.name.toLowerCase());if(!s)throw Error('Song not in this collection');$('#search').value='';selectSong(s.name);return {name:s.name,performances:['first','last','best'].map(k=>({type:k,date:s[k]?.date,playable:playable(s[k])}))}}})).catch(()=>{})}catch{}}}).catch(()=>{$('#detail').innerHTML='<h2>The tapes didn’t load.</h2><p>Please reload to try again.</p>';$('#songs').innerHTML='';$('#count').textContent='Collection unavailable'});
 
 const toggle=$('#audio-toggle'),seek=$('#audio-seek'),mute=$('#audio-mute');
@@ -576,9 +583,21 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 function setHeads(){const home=location.pathname==='/',swap=(el,tag)=>{if(!el||el.localName===tag)return;const n=document.createElement(tag);for(const at of el.attributes)n.setAttribute(at.name,at.value);n.append(...el.childNodes);el.replaceWith(n)};
  swap($('.site-line'),home?'h1':'p');swap($('#detail .detail-title'),home?'h2':'h1')}
 new MutationObserver(setHeads).observe($('#detail'),{childList:true});
+/* The featured song's heading on the home page (phones; style.css, "Home page on phones") */
+function homeHead(){const d=$('#detail'),s=selected;if(location.pathname!=='/'||!s||d.querySelector('.feat')||!d.querySelector('.cards'))return;
+ const h=document.createElement('div');h.className='feat';
+ h.innerHTML=`<h2${s.name.length>14?' class="is-long"':''}><a href="${songPath(s)}"><small>GRATEFUL DEAD</small> <span>${escapeHTML(s.name)}</span></a></h2><button type="button">Another song</button>`;
+ h.querySelector('a').onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();history.pushState(null,'',songPath(s));selectSong(s.name,false);window.scrollTo(0,0)};
+ h.querySelector('button').onclick=()=>{homeSong=FEATURED[(FEATURED.indexOf(s.name)+1)%FEATURED.length];selectSong(homeSong,false);$('#detail .feat button')?.focus({preventScroll:true})};
+ d.prepend(h)}
+new MutationObserver(homeHead).observe($('#detail'),{childList:true});
+{const b=document.createElement('button');b.type='button';b.className='home-day';b.innerHTML='This day in Dead history'+icon('next');b.onclick=()=>$('#this-day').click();$('.search-wrap').after(b);
+ /* The search box sits under the tapes, so bring it and its results to the top once someone types */
+ $('#search').addEventListener('input',()=>{const on=!!$('#search').value.trim(),was=document.body.classList.contains('home-search');document.body.classList.toggle('home-search',on);
+  if(on&&!was&&location.pathname==='/'&&phoneHome.matches)$('aside').scrollIntoView({block:'start'})})}
 /* Song and show pages on phones open on the song or show; the list is one tap away */
 {const b=$('#list-toggle'); const open=v=>{document.body.classList.toggle('list-open',v);b.setAttribute('aria-expanded',String(v));b.textContent=v?'Close':'All songs'};open(false);b.setAttribute('aria-controls','songs');
- const sync=()=>{document.body.classList.toggle('is-page',/^\/(song|show)\//.test(location.pathname));setHeads();open(false);$('#search').placeholder=document.body.classList.contains('is-page')&&matchMedia('(max-width:650px)').matches?'Song, date or city':'Song, date, city or state…'};
+ const sync=()=>{document.body.classList.toggle('is-page',/^\/(song|show)\//.test(location.pathname));document.body.classList.toggle('is-home',location.pathname==='/');setHeads();open(false);$('#search').placeholder=document.body.classList.contains('is-page')&&matchMedia('(max-width:650px)').matches?'Song, date or city':'Song, date, city or state…'};
  b.onclick=()=>open(!document.body.classList.contains('list-open'));
  $('#search').addEventListener('input',()=>{if($('#search').value)open(true)});
  for(const k of['pushState','replaceState']){const f=history[k].bind(history);history[k]=(...a)=>{f(...a);sync()}}

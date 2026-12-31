@@ -614,3 +614,39 @@ a.song-button{text-decoration:none;color:inherit}
  .has-shelf #audio-volume{width:43px;flex-basis:43px}
 }
 @media (min-width:1201px){.has-shelf .now{flex:0 1 230px}.has-shelf .audio-controls{flex:1 1 300px}}
+
+/* Home page on phones: one song with its three tapes on the first screen, then search and the list */
+.feat,.home-day{display:none}
+@media (max-width:650px){
+.is-home .intro{padding:12px 0 8px;margin:0;border:0;min-height:0}
+.is-home :is(.intro-top,.intro-sub){display:none}
+.is-home .site-line{margin:0;font-size:min(25px,6.5vw);line-height:1.2;letter-spacing:-.4px;white-space:nowrap}
+.is-home .workspace{display:flex;flex-direction:column}
+.is-home .workspace>aside{order:1;border-top:1px solid var(--line)}
+.is-home #detail{padding:9px 10px 10px;min-height:434px}
+.is-home #detail:has(.feat)>:not(.feat,.cards){display:none}
+.is-home .feat{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.feat h2{min-width:0;margin:0;font:700 26px/1.1 var(--display)}
+.feat h2.is-long{font-size:19px}
+.feat a{display:block;color:var(--text);text-decoration:none}
+.feat small{display:block;margin-bottom:4px;font:500 12px/1 var(--mono);letter-spacing:.1em;color:var(--accent-2)}
+.feat a::after{content:'\203A';margin-left:7px;color:var(--accent-1)}
+.feat button{flex:none;min-height:44px;padding:0 13px;border:1px solid var(--line);border-radius:4px;background:none;color:var(--text);font:600 14px 'DM Sans',sans-serif;cursor:pointer}
+.is-home #detail>.cards{margin:6px 0 0;gap:8px}
+.is-home .tape .shelf{padding-bottom:8px}
+.is-home .shelf-under{height:10px}
+.is-home .shelf-more{display:none}
+.is-home .home-day{display:flex;align-items:center;justify-content:space-between;width:calc(100% - 20px);min-height:46px;margin:6px 10px 2px;padding:0 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--accent-1);font:500 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.is-home .home-day .ui-icon{margin:0}
+.is-home #songs{height:52vh}
+.is-home.home-search .home-day{display:none}
+.is-home.home-search #songs{height:calc(100vh - 150px)}
+.is-home .player.is-idle:not(:has(#resume)){display:none}
+/* Resume fits on one line, so it doesn't cover the Best */
+.is-home .player.is-idle:has(#resume){display:flex;flex-flow:row nowrap;align-items:center;justify-content:space-between;gap:12px;min-height:0;padding:8px 4%}
+.is-home .player.is-idle:has(#resume) :is(.now-art,.footer-link){display:none}
+.is-home .player.is-idle:has(#resume) .now{flex:1 1 0;min-width:0;text-align:left}
+.is-home .player.is-idle:has(#resume) .now strong{white-space:normal;font-size:13px;line-height:1.35}
+.is-home .player.is-idle:has(#resume) .idle-links{flex:none;width:auto;margin:0}
+.is-home .player.is-idle:has(#resume) #resume{width:auto;min-height:44px;white-space:nowrap}
+}
