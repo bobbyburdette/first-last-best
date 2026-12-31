@@ -16,15 +16,13 @@ The repos stay separate on purpose: each site deploys from its own `main`. The V
 
 ## Live
 
-- **First Last Best:** last site change 2026-12-30: the "Play all three" button was removed from song pages. On phones, song and show pages open on the song or show (slim search bar, list behind "All songs"), Play sits right under the tape on every card, and each page's title is its main headline.
+- **First Last Best:** last site change 2026-12-30: the "Play all three" button was removed from song pages. "Debut Date" and the years on song pages now use the documented show, not the oldest tape. On phones, song and show pages open on the song or show (slim search bar, list behind "All songs"), Play sits right under the tape on every card, and each page's title is its main headline.
 - **The Vault:** last change 2026-12-26 (Vintage Dead added to Bootlegs). All labels on the 36 Dead singles checked against deaddisc.
 - **Search:** verified with Google by DNS record at IONOS. Bing and others are told about changes by `tools/indexnow.py`.
 
 ## In progress
 
-- Tape Deck VU meters are being removed on `codex/remove-vu-meters`. The Chrome Script Select-O-Matic nameplate and compact header are in draft PR #9.
-
-- Tape Deck redesign (Codex's design, Claude's playback and data): merged to `main` on 2026-12-30 in pull requests 3 and 4, for the unlisted page `/tape-deck/`. Details in `tape-deck/README.md`. The owner confirmed on a real iPhone that the lock screen works, the next song starts while locked, and it recovers from lost signal. Next: Codex handles the cassette's bolt art before the page is shared.
+- Tape Deck redesign (Codex's design, Claude's playback and data): merged to `main` on 2026-12-30 in pull requests 3 and 4, for the unlisted page `/tape-deck/`. Details in `tape-deck/README.md`. The owner confirmed on a real iPhone that the lock screen works, the next song starts while locked, and it recovers from lost signal. Pull request 9 (merged 2026-12-30) removed the VU meters and added the Select-O-Matic nameplate; the owner confirmed the lock screen and nameplate on a real iPhone. Next: Codex handles the cassette's bolt art before the page is shared.
 - GitHub Pages publishing stalled on 2026-12-30: jobs sat in the queue without starting. If a merge doesn't show up on the site, check the newest "pages build and deployment" run.
 
 ## Next
