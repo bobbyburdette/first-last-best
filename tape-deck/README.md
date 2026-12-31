@@ -27,6 +27,7 @@ The page now needs a web server, because it fetches this file. From the repo roo
 
 ## Changes
 
+- 2026-12-30, Claude: the dial now goes from "Any" straight to 1966. No tape in `deck.json` is older than that, so 1965 was always empty. In the script, year 1965 is now the "any year" stop (it was 1964).
 - Removed the two decorative VU meters and their needle animation. The First Last Best Select-O-Matic nameplate uses chrome script with a red, amber and blue underline. The WebP is original generated artwork. The First Last Best logo links home from the compact header beside the Tape Deck title.
 
 ### 2026-12-30, Claude, on top of Codex's redesign (pull request 3)
