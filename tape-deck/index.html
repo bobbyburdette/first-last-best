@@ -627,13 +627,24 @@ function moveNeedles(now) {
  const elapsed = Math.max(0, Math.min((now - previousFrame) / 1000, 0.05));
  previousFrame = now;
  const playing = on && sounding && levelBytes;
- const frame = Math.floor(au.currentTime * 25);
+ // Each 40 ms RMS measurement represents the middle of its window.
+ const position = Math.max(0, au.currentTime * 25 - 0.5);
+ const frame = Math.floor(position);
+ const fraction = position - frame;
  for (const [channel, meter] of meters.entries()) {
-  const level = playing && !au.muted ? (levelBytes[frame * 2 + channel] ?? 0) / 255 : 0;
-  const target = restAngle + 98 * level;
+  let level = 0;
+  if (playing && !au.muted) {
+   const index = frame * 2 + channel;
+   const current = levelBytes[index] ?? 0;
+   const next = levelBytes[index + 2] ?? 0;
+   level = (current + (next - current) * fraction) / 255;
+  }
+  // Give soft passages more dial travel while preserving zero and full scale.
+  const deflection = level * (1 + 0.6 * (1 - level));
+  const target = restAngle + 98 * deflection;
   // Exact critically damped spring step. A new accent changes the force
   // on the pointer while its angle and velocity carry through continuously.
-  const rate = target > meter.angle ? 17 : 12;
+  const rate = target > meter.angle ? 34 : 19;
   const offset = meter.angle - target;
   const slope = meter.velocity + rate * offset;
   const decay = Math.exp(-rate * elapsed);
