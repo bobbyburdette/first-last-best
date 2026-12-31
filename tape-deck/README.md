@@ -27,7 +27,7 @@ The page now needs a web server, because it fetches this file. From the repo roo
 
 ## Changes
 
-- Removed the two decorative VU meters and their needle animation. The top row retains the FLB-77 badge pending a layout decision.
+- Removed the two decorative VU meters and their needle animation. A slim First Last Best Select-O-Matic nameplate sits above the cassette.
 
 ### 2026-12-30, Claude, on top of Codex's redesign (pull request 3)
 

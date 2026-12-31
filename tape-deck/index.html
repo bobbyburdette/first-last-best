@@ -79,17 +79,16 @@ footer{color:#b9bbbf;font-size:14px;padding:18px 0 32px;max-width:1180px}footer 
 body{background:radial-gradient(ellipse at 50% 15%,#32261f 0,#151313 54%,#0c0c0d 100%);font-family:Arial,sans-serif}
 header,main,footer{max-width:1130px}
 header{padding:12px 0 18px}
-header:before,header:after,.badge i{content:"";height:9px;flex:1;background:linear-gradient(#c64432 32%,#efdeb7 32% 65%,#386aaa 65%)}
+header:before,header:after{content:"";height:9px;flex:1;background:linear-gradient(#c64432 32%,#efdeb7 32% 65%,#386aaa 65%)}
 header img{width:clamp(145px,19vw,209px)}
 header h1{position:absolute;top:10px;right:max(14px,(100vw - 1130px)/2);font:12px monospace;color:#dbc7a7;letter-spacing:1px;text-transform:uppercase}
 .deck{position:relative;color:#231e19;border:0;border-radius:6px;padding:16px 30px 22px;box-shadow:inset 0 2px 1px #fff9,inset 0 -4px 3px #33261b99,0 6px 0 #211a16,0 18px 30px #000b;background:repeating-linear-gradient(#fff1 0 1px,#2016000a 1px 2px,transparent 2px 4px),linear-gradient(107deg,#a39a88,#ece5d4 24%,#bfb7a6 64%,#dfd7c6)}
 .deck:before,.deck:after{content:"";position:absolute;inset:-3px auto -4px -2px;width:19px;border-radius:5px 2px 2px 5px;background:repeating-linear-gradient(89deg,#340e0360 0 1px,transparent 2px 4px,#ffc99029 5px 6px,transparent 7px 11px),linear-gradient(90deg,#512918,#995535,#572815);box-shadow:inset 0 2px 2px #ffdeb975,2px 0 3px #20100599}
 .deck:after{left:auto;right:-2px;transform:scaleX(-1)}
-.panel{display:grid;grid-template-columns:.86fr 1fr 1fr;gap:9px;align-items:center;margin-bottom:13px}
-.badge{display:grid;justify-items:center;gap:3px}
-.badge strong{font:bold italic clamp(17px,5vw,27px)/1 Georgia;letter-spacing:-1px;text-shadow:0 1px #fff8}
-.badge span{font:bold 12px monospace;letter-spacing:3px}
-.badge i{width:76%;margin-top:3px}
+.nameplate{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-bottom:10px;color:#302a22;text-shadow:0 1px #fff9;white-space:nowrap}
+.nameplate::before,.nameplate::after{content:"";align-self:center;flex:1;height:1px;background:#8a806e;box-shadow:0 1px #fffc}
+.nameplate span{font:700 11px/1.2 Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase}
+.nameplate strong{font:bold italic clamp(18px,4vw,23px)/1.1 Georgia,serif;letter-spacing:-.035em}
 .bay{padding:10px 12px;background:linear-gradient(#181715,#363331);border-radius:6px;border:3px solid #161411;box-shadow:inset 0 4px 10px black,0 1px 1px #fff}
 .lcd{background:linear-gradient(#151410,#29241c);color:#f7bf68;border-radius:4px;margin-top:9px;font:12px/1.28 monospace;text-shadow:0 0 6px #ff920544;box-shadow:0 1px 1px #fff9,inset 0 3px 6px #000}
 .lcd p,#d1{font-size:12px}
@@ -131,7 +130,6 @@ li .now{background:#203957;box-shadow:inset 4px 0 #d84428;padding-left:11px}
 @media(max-width:550px){
 header h1{font-size:8px;letter-spacing:0;top:9px}
 .deck{padding:11px 17px 15px}.deck:before,.deck:after{width:11px}
-.panel{gap:5px;margin-bottom:9px}
 .bay{padding:6px}.keys{grid-template-columns:repeat(5,1fr)}.keys button{height:56px}.keys button,.pre button{letter-spacing:0}
 .lcd{padding:7px 8px}.lcd p,#d1{font-size:12px}.lcd .big{font-size:16px}
 .dial text{font-size:10px}.card h2{font-size:38px}.slug{font-size:10px;letter-spacing:1px}
@@ -210,7 +208,7 @@ header a{flex-shrink:0}
  <p id="arrival" hidden></p></section>
 <main>
 <section class="deck" id="deck" aria-label="Tape deck">
- <div class="panel"><div class="badge"><strong>FLB-77</strong><span>STEREO</span><i></i></div></div><div class="bay" id="bay"><div class="cassette"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 1004 638" role="img" aria-label="Cassette">
+ <div class="nameplate"><span>First Last Best</span> <strong>Select-O-Matic</strong></div><div class="bay" id="bay"><div class="cassette"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 1004 638" role="img" aria-label="Cassette">
 <defs>
 <radialGradient id="oxide" spreadMethod="repeat" gradientUnits="userSpaceOnUse" cx="0" cy="290" r="5"><stop stop-color="#211612"/><stop offset=".75" stop-color="#30221b"/><stop offset="1" stop-color="#211612"/></radialGradient>
 <radialGradient id="leftPack" href="#oxide" cx="287.5"/>
