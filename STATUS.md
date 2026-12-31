@@ -22,6 +22,8 @@ The repos stay separate on purpose: each site deploys from its own `main`. The V
 
 ## In progress
 
+- Song comparison panel is in draft review on `codex/song-comparison`. Codex owns the layout and controls. Claude will connect the existing player and saved positions.
+
 - Tape Deck redesign (Codex's design, Claude's playback and data): merged to `main` on 2026-12-30 in pull requests 3 and 4, for the unlisted page `/tape-deck/`. Details in `tape-deck/README.md`. The owner confirmed on a real iPhone that the lock screen works, the next song starts while locked, and it recovers from lost signal. Pull request 9 (merged 2026-12-30) removed the VU meters and added the Select-O-Matic nameplate; the owner confirmed the lock screen and nameplate on a real iPhone. Next: Codex handles the cassette's bolt art before the page is shared.
 - GitHub Pages publishing stalled on 2026-12-30: jobs sat in the queue without starting. If a merge doesn't show up on the site, check the newest "pages build and deployment" run.
 
