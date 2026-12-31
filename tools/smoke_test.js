@@ -95,6 +95,10 @@ server.listen(0, async () => {
     await w.goto(B + '/song/dark-star/'); await w.waitForTimeout(1500);
     check('desktop: cards stay open, first one in view', (await w.locator('.tape .tape-actions [data-play]:visible').count()) === 3 && (await w.locator('.shelf-hit:visible').count()) === 0
       && await w.evaluate(() => document.querySelector('.tape.first').getBoundingClientRect().top < 420));
+    check('desktop: switch shows before anything plays', (await w.locator('.shelf-switch button:visible').count()) === 3 && (await w.locator('.shelf-switch [aria-pressed=true]').count()) === 0);
+    await w.goto(B + '/show/1977-05-08/'); await w.waitForTimeout(1500);
+    check('desktop: no switch on a show page', (await w.locator('.shelf-switch button:visible').count()) === 0);
+    await w.goto(B + '/song/dark-star/'); await w.waitForTimeout(1500);
     await w.locator('.tape.best .tape-actions [data-play]').click(); await w.waitForTimeout(300); await w.click('.shelf-switch .first'); await w.waitForTimeout(300);
     check('desktop: switch tapes from the player', (await w.getAttribute('.shelf-switch .first', 'aria-pressed')) === 'true' && (await w.getAttribute('#audio', 'src')).includes('gd68-01-17'));
 
