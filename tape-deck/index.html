@@ -85,11 +85,7 @@ header h1{position:absolute;top:10px;right:max(14px,(100vw - 1130px)/2);font:12p
 .deck{position:relative;color:#231e19;border:0;border-radius:6px;padding:16px 30px 22px;box-shadow:inset 0 2px 1px #fff9,inset 0 -4px 3px #33261b99,0 6px 0 #211a16,0 18px 30px #000b;background:repeating-linear-gradient(#fff1 0 1px,#2016000a 1px 2px,transparent 2px 4px),linear-gradient(107deg,#a39a88,#ece5d4 24%,#bfb7a6 64%,#dfd7c6)}
 .deck:before,.deck:after{content:"";position:absolute;inset:-3px auto -4px -2px;width:19px;border-radius:5px 2px 2px 5px;background:repeating-linear-gradient(89deg,#340e0360 0 1px,transparent 2px 4px,#ffc99029 5px 6px,transparent 7px 11px),linear-gradient(90deg,#512918,#995535,#572815);box-shadow:inset 0 2px 2px #ffdeb975,2px 0 3px #20100599}
 .deck:after{left:auto;right:-2px;transform:scaleX(-1)}
-.nameplate{display:flex;align-items:center;margin-bottom:10px;color:#f8eac8}
-.nameplate::before,.nameplate::after{content:"";flex:1;height:11px;border-block:1px solid #6c4938;background:linear-gradient(#a64931 0 33%,#e9bf79 33% 64%,#36535a 64%);box-shadow:0 1px #ece0bf}
-.nameplate-badge{display:grid;justify-items:center;align-content:center;box-sizing:border-box;min-height:39px;padding:3px 14px;border:2px solid #c2a66c;border-radius:5px 14px;background:linear-gradient(110deg,#274840,#203e37);outline:1px solid #4d4436;box-shadow:inset 0 0 0 1px #36483a,0 1px 2px #46382f;white-space:nowrap;min-width:155px}
-.nameplate-badge span{font:700 9px/1 Arial,sans-serif;letter-spacing:.16em;color:#e7c993;text-transform:uppercase}
-.nameplate-badge strong{font:bold italic 19px/1 "Bookman Old Style","URW Bookman",Georgia,serif;letter-spacing:-.04em}
+.nameplate{display:block;width:min(100%,clamp(284px,40vw,410px));height:auto;margin:0 auto 10px;filter:drop-shadow(0 2px 1px #30231760)}
 .bay{padding:10px 12px;background:linear-gradient(#181715,#363331);border-radius:6px;border:3px solid #161411;box-shadow:inset 0 4px 10px black,0 1px 1px #fff}
 .lcd{background:linear-gradient(#151410,#29241c);color:#f7bf68;border-radius:4px;margin-top:9px;font:12px/1.28 monospace;text-shadow:0 0 6px #ff920544;box-shadow:0 1px 1px #fff9,inset 0 3px 6px #000}
 .lcd p,#d1{font-size:12px}
@@ -209,7 +205,7 @@ header a{flex-shrink:0}
  <p id="arrival" hidden></p></section>
 <main>
 <section class="deck" id="deck" aria-label="Tape deck">
- <div class="nameplate"><div class="nameplate-badge"><span>First Last Best</span> <strong>Select-O-Matic</strong></div></div><div class="bay" id="bay"><div class="cassette"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 1004 638" role="img" aria-label="Cassette">
+ <img class="nameplate" src="select-o-matic-chrome.webp" width="960" height="174" alt="First Last Best Select-O-Matic"><div class="bay" id="bay"><div class="cassette"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 1004 638" role="img" aria-label="Cassette">
 <defs>
 <radialGradient id="oxide" spreadMethod="repeat" gradientUnits="userSpaceOnUse" cx="0" cy="290" r="5"><stop stop-color="#211612"/><stop offset=".75" stop-color="#30221b"/><stop offset="1" stop-color="#211612"/></radialGradient>
 <radialGradient id="leftPack" href="#oxide" cx="287.5"/>
