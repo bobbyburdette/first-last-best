@@ -16,7 +16,7 @@ The repos stay separate on purpose: each site deploys from its own `main`. The V
 
 ## Live
 
-- **First Last Best:** last site change 2026-12-30: the "Play all three" button was removed from song pages. On phones, song and show pages open on the song or show (slim search bar, list behind "All songs"), Play sits right under the tape on every card, and each page's title is its main headline.
+- **First Last Best:** last site change 2026-12-30: the "Play all three" button was removed from song pages. "Debut Date" and the years on song pages now use the documented show, not the oldest tape. On phones, song and show pages open on the song or show (slim search bar, list behind "All songs"), Play sits right under the tape on every card, and each page's title is its main headline.
 - **The Vault:** last change 2026-12-26 (Vintage Dead added to Bootlegs). All labels on the 36 Dead singles checked against deaddisc.
 - **Search:** verified with Google by DNS record at IONOS. Bing and others are told about changes by `tools/indexnow.py`.
 
