@@ -508,15 +508,18 @@ function syncShelf(){
   if(hit.dataset.on!==String(on)){hit.dataset.on=on;c.querySelector('.shelf-ico').innerHTML=icon(on?'pause':'play');hit.setAttribute('aria-label',`${on?'Pause':'Play'} ${c.querySelector('.tape-band-title').textContent}, ${date(p.date)}, ${c.querySelector('.venue').title}${len?', '+clock(len):''}`)}
   c.classList.toggle('is-started',at>0||loading);const bar=c.querySelector('.shelf-scale i');if(bar)bar.style.width=(len?Math.min(100,at/len*100):0)+'%'});
  $('.player').classList.toggle('has-shelf',mine);
- const state=mine?s.name+playing.k:'';if(shelfSwitch.dataset.state===state)return;shelfSwitch.dataset.state=state;
+ /* Before anything plays, wider screens show the switch in the empty player (style.css) */
+ const ready=!!s&&!playing&&$('.player').classList.contains('is-idle')&&['first','last','best'].some(k=>playable(s[k]));$('.player').classList.toggle('shelf-ready',ready);
+ const state=mine?s.name+playing.k:ready?s.name:'';if(shelfSwitch.dataset.state===state)return;shelfSwitch.dataset.state=state;
  const had=shelfSwitch.contains(document.activeElement);
- shelfSwitch.innerHTML=mine?['first','last','best'].filter(k=>playable(s[k])).map(k=>`<button type="button" class="${k}" data-k="${k}" aria-pressed="${shelfIs(s,k)}">${shelfLabel(s,k)} <small>’${s[k].date.slice(2,4)}</small></button>`).join(''):'';
+ shelfSwitch.innerHTML=mine||ready?(ready?`<span class="shelf-lead">Hear <b>${escapeHTML(s.short||s.name)}</b></span>`:'')+['first','last','best'].filter(k=>playable(s[k])).map(k=>`<button type="button" class="${k}" data-k="${k}" aria-pressed="${shelfIs(s,k)}">${shelfLabel(s,k)} <small>’${s[k].date.slice(2,4)}</small></button>`).join(''):'';
  shelfSwitch.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!shelfIs(s,b.dataset.k)||audio.paused)shelfPlay(s,b.dataset.k)});
  if(had)shelfSwitch.querySelector('[aria-pressed=true]')?.focus();
 }
 audio.addEventListener('timeupdate',()=>{if(!playing||playing.show||playing.perf||shelfSeek===playToken||!audio.currentTime)return;
  shelfPos.set(shelfKey(playing.s,playing.k),playing.tracks.slice(0,playing.part).reduce((n,t)=>n+secs(t.duration),0)+audio.currentTime)});
 ['timeupdate','play','playing','waiting','pause','ended','emptied','loadstart','canplay','error'].forEach(n=>audio.addEventListener(n,syncShelf));
+new MutationObserver(syncShelf).observe($('#detail'),{childList:true}); // moving to a show or day page
 
 /* Remember what's playing and where. iOS sometimes reloads the home-screen app (after the lock-screen player sends
    you to the wrong app, for one), and Safari won't let a reloaded page start music by itself, so offer a Resume button */

@@ -89,6 +89,19 @@ server.listen(0, async () => {
     await go('/#this-day'); check('old #this-day link', at() === '/this-day/');
     await go('/song/nope/'); check('unknown page falls back home', at() === '/');
 
+    const wide = await browser.newContext({ viewport: { width: 1280, height: 800 } }), w = await wide.newPage();
+    w.on('pageerror', e => errors.push(e.message));
+    await wide.route('https://archive.org/**', r => r.abort()); await wide.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+    await w.goto(B + '/song/dark-star/'); await w.waitForTimeout(1500);
+    check('desktop: cards stay open, first one in view', (await w.locator('.tape .tape-actions [data-play]:visible').count()) === 3 && (await w.locator('.shelf-hit:visible').count()) === 0
+      && await w.evaluate(() => document.querySelector('.tape.first').getBoundingClientRect().top < 420));
+    check('desktop: switch shows before anything plays', (await w.locator('.shelf-switch button:visible').count()) === 3 && (await w.locator('.shelf-switch [aria-pressed=true]').count()) === 0);
+    await w.goto(B + '/show/1977-05-08/'); await w.waitForTimeout(1500);
+    check('desktop: no switch on a show page', (await w.locator('.shelf-switch button:visible').count()) === 0);
+    await w.goto(B + '/song/dark-star/'); await w.waitForTimeout(1500);
+    await w.locator('.tape.best .tape-actions [data-play]').click(); await w.waitForTimeout(300); await w.click('.shelf-switch .first'); await w.waitForTimeout(300);
+    check('desktop: switch tapes from the player', (await w.getAttribute('.shelf-switch .first', 'aria-pressed')) === 'true' && (await w.getAttribute('#audio', 'src')).includes('gd68-01-17'));
+
     const nojs = await browser.newContext({ javaScriptEnabled: false }), q = await nojs.newPage();
     await q.goto(B + '/song/dark-star/');
     check('readable without JavaScript', (await q.textContent('#detail')).includes('first played Dark Star'));
