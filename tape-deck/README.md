@@ -25,6 +25,12 @@ The page now needs a web server, because it fetches this file. From the repo roo
 - **Lost signal:** retry the same tape once from the same spot, then move along the tape. After three tapes in a row fail, or the tape runs out, go back to where the music stopped, pause and say so. Play tries again.
 - `claim()` and the `document.hidden` path in `swap()` were worked out on a real iPhone. Don't change them without testing on one.
 
+## VU meters
+
+The needles follow stereo RMS measurements taken every 40 ms from each recording. The current file’s playback clock selects the frame, including after seeking or changing parts. A recording without measurements leaves the needles at rest.
+
+To add measurements, put the matching local recordings under a library directory using their decoded `parts[].path` names, then run `python3 tape-deck/build_levels.py /path/to/library` with FFmpeg installed. Commit the resulting `levels/index.json` and `.vu` files. Each binary frame holds two unsigned bytes, left then right, with 0 at rest and 255 at full travel. The manifest currently ships empty.
+
 ## Changes
 
 ### 2026-12-30, Claude, on top of Codex's redesign (pull request 3)

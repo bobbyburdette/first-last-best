@@ -436,7 +436,7 @@ header a{flex-shrink:0}
  <div class="spine"><svg viewBox="0 0 720 100" role="img"></svg></div>
  <div class="sides" id="sides"></div><div class="links"><p id="cs"></p><nav aria-label="Explore the current track"><a id="song" target="_blank" rel="noopener">Compare versions ↗</a><a id="show" target="_blank" rel="noopener">Full show ↗</a></nav></div></section>
 </main>
-<footer><p id="foot">Every song, date and running time is real First Last Best data. The VU meters are decorative.</p></footer>
+<footer><p id="foot">Every song, date and running time is real First Last Best data. The VU meters show recorded levels when available.</p></footer>
 <script>(async()=>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* Picks come from /deck.json, which tools/build_pages.py writes from the site's own data.
@@ -500,7 +500,7 @@ const cur=()=>tape[side][i];
 const before=k=>cur().u.slice(0,k).reduce((t,x)=>t+x.seconds,0);  // seconds in the parts before part k
 const clock=()=>cur()?Math.min(cur().t,before(part)+(pending??au.currentTime)):0;
 /* point the player at a file, optionally some seconds in. Paths are already URL-encoded */
-const cue=(k,at=0)=>{clearTimeout(retryTimer);retrying=false;part=k;pending=at||null;sounding=false;au.src='https://archive.org/download/'+cur().u[k].path;pos=clock()};
+const cue=(k,at=0)=>{clearTimeout(retryTimer);retrying=false;part=k;pending=at||null;sounding=false;loadMeterLevels(cur().u[k].path);au.src='https://archive.org/download/'+cur().u[k].path;pos=clock()};
 const load=()=>{retryAt=null;lost=false;pos=0;if(cur())cue(0)};
 const go=()=>{if(!cur())return;if(lost){lost=false;misses=0;spot=null}on=true;if(!au.getAttribute('src'))load();else if(au.error)cue(part,Math.max(0,pos-before(part)));paint();au.play().catch(e=>{if(e.name==='NotAllowedError'){on=false;paint()}})};
 const stop=()=>{clearTimeout(retryTimer);retrying=false;on=false;sounding=false;au.pause();paint()};
@@ -570,18 +570,43 @@ const title=()=>{
 };
 const fit=(el,s,max,w)=>{el.textContent=s;el.setAttribute('font-size',max);const l=el.getComputedTextLength();if(l>w)el.setAttribute('font-size',max*w/l)};
 function dial(){const w=$('dial').clientWidth,x=y=>24+(y-1964)/31*(w-48);let s='';for(let y=1964;y<=1995;y++){const big=y===1964||y%5===0;s+=`<path d="M${x(y)} 0v${big?22:12}" stroke="#26272b" stroke-width="${big?2.500:1.200}"/>`;if(big)s+=y===1964?`<text x="8" y="38">Any</text>`:y===1965?'':`<text x="${x(y)}" y="38" text-anchor="middle">${"'"+String(y).slice(2)}</text>`}$('scale').innerHTML=s;const nx=x(year),o=$('yo');$('needle').style.left=nx+'px';o.textContent=year===1964?'Any year':year;const ow=o.offsetWidth;o.style.left=(nx+32+ow>w-6?nx-ow-32:nx+32)+'px';$('year').setAttribute('aria-valuetext',o.textContent)}
-// A decorative stereo level drives two damped movements while the tape plays.
+// Native audio owns playback. The meters sample measured stereo RMS at its file clock.
+const levelDirectory = new URL('./levels/', document.baseURI);
+let levelIndex;
+let levelPath;
+let levelBytes;
+
+async function loadMeterLevels(path) {
+ if (path === levelPath) return;
+ levelPath = path;
+ levelBytes = null;
+ try {
+  levelIndex ??= fetch(new URL('index.json', levelDirectory)).then(response => {
+   if (!response.ok) throw new Error('Meter index unavailable');
+   return response.json();
+  }).catch(error => { levelIndex = null; throw error; });
+  const filename = (await levelIndex)[path];
+  if (!filename || path !== levelPath) return;
+  const response = await fetch(new URL(filename, levelDirectory));
+  if (!response.ok) return;
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  if (path === levelPath && bytes.length && bytes.length % 2 === 0) {
+   levelBytes = bytes;
+   updateMeters();
+  }
+ } catch {
+  // A missing level file must never interrupt playback.
+  if (path === levelPath) levelPath = null;
+ }
+}
+
 const restAngle = -49;
 const meters = [...document.querySelectorAll('.panel .arm')].map(arm => ({
  arm, angle: restAngle, velocity: 0
 }));
 let meterFrame = 0;
 let previousFrame = 0;
-let phraseTime = 0;
-let accentTime = 0;
-let baseLevel = 0;
-let accent = 0;
-let balance = 0;
+
 
 function updateMeters() {
  if (document.hidden || calm.matches) {
@@ -592,7 +617,7 @@ function updateMeters() {
    meter.velocity = 0;
    meter.arm.style.removeProperty('transform');
   }
- } else if (!meterFrame && on && sounding) {
+ } else if (!meterFrame && on && sounding && levelBytes) {
   previousFrame = performance.now();
   meterFrame = requestAnimationFrame(moveNeedles);
  }
@@ -601,23 +626,11 @@ function updateMeters() {
 function moveNeedles(now) {
  const elapsed = Math.max(0, Math.min((now - previousFrame) / 1000, 0.05));
  previousFrame = now;
- const playing = on && sounding;
- if (playing) {
-  phraseTime -= elapsed;
-  accentTime -= elapsed;
-  if (phraseTime <= 0) {
-   phraseTime = 0.9 + Math.random() * 2.4;
-   baseLevel = -18 + 34 * Math.random();
-  }
-  if (accentTime <= 0) {
-   accentTime = 0.22 + Math.random() * 0.54;
-   accent = 4 + 18 * Math.random();
-   balance = 8 * (Math.random() - 0.5);
-  }
-  accent *= Math.exp(-elapsed / 0.24);
- }
+ const playing = on && sounding && levelBytes;
+ const frame = Math.floor(au.currentTime * 25);
  for (const [channel, meter] of meters.entries()) {
-  const target = playing ? baseLevel + accent + (channel ? balance : -balance) : restAngle;
+  const level = playing && !au.muted ? (levelBytes[frame * 2 + channel] ?? 0) / 255 : 0;
+  const target = restAngle + 98 * level;
   // Exact critically damped spring step. A new accent changes the force
   // on the pointer while its angle and velocity carry through continuously.
   const rate = target > meter.angle ? 17 : 12;
@@ -626,7 +639,7 @@ function moveNeedles(now) {
   const decay = Math.exp(-rate * elapsed);
   meter.angle = target + (offset + slope * elapsed) * decay;
   meter.velocity = (meter.velocity - rate * slope * elapsed) * decay;
-  if (!playing && Math.abs(meter.angle - restAngle) < 0.03 && Math.abs(meter.velocity) < 0.3) {
+  if (!level && Math.abs(meter.angle - restAngle) < 0.03 && Math.abs(meter.velocity) < 0.3) {
    meter.angle = restAngle;
    meter.velocity = 0;
   }
