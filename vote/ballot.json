@@ -1,0 +1,681 @@
+{
+ "start": "2027-01-04T05:00:00Z",
+ "songs": [
+  {
+   "band": "dead",
+   "id": "althea",
+   "name": "Althea",
+   "page": "/song/althea/",
+   "tapes": [
+    {
+     "date": "1981-03-14",
+     "venue": "Hartford Civic Center Hartford, CT",
+     "audio": "https://archive.org/download/gd1981-03-14.nak700.glassberg.motb.84826.sbeok.flac16/gd1981-03-14.motb.0029.d1t08.mp3",
+     "secs": 587
+    },
+    {
+     "date": "1980-05-16",
+     "venue": "Nassau Coliseum Uniondale, NY",
+     "audio": "https://archive.org/download/gd80-05-16.sbd.clugston.7472.sbeok.shnf/gd80-05-16d2t02.mp3",
+     "secs": 508
+    },
+    {
+     "date": "1990-03-15",
+     "venue": "Capital Centre Landover, MD",
+     "audio": "https://archive.org/download/gd1990-03-15.sbd.miller.105690.flac16/gd90-03-15d1t06.mp3",
+     "secs": 513
+    }
+   ]
+  },
+  {
+   "band": "dead",
+   "id": "eyes-of-the-world",
+   "name": "Eyes Of The World",
+   "page": "/song/eyes-of-the-world/",
+   "tapes": [
+    {
+     "date": "1974-08-06",
+     "venue": "Roosevelt Stadium Jersey City, NJ",
+     "audio": "https://archive.org/download/gd74-08-06.sbd.deadlists.1463.sbeok.shnf/gd74-08-06d1t08.mp3",
+     "secs": 1138
+    },
+    {
+     "date": "1990-03-29",
+     "venue": "Nassau Coliseum Uniondale, NY",
+     "audio": "https://archive.org/download/gd90-03-29.sbd.nawrocki.3389.sbeok.shnf/gd1990-03-29d2t01.mp3",
+     "secs": 985
+    },
+    {
+     "date": "1977-09-03",
+     "venue": "Raceway Park Englishtown, NJ",
+     "audio": "https://archive.org/download/gd77-09-03.sbd.unk.276.sbefixed.shnf/gd77-09-03d2t206.mp3",
+     "secs": 771
+    }
+   ]
+  },
+  {
+   "band": "dead",
+   "id": "wharf-rat",
+   "name": "Wharf Rat",
+   "page": "/song/wharf-rat/",
+   "tapes": [
+    {
+     "date": "1977-10-07",
+     "venue": "University of New Mexico Albuquerque, NM",
+     "audio": "https://archive.org/download/gd1977-10-07.sbd-set2.miller.79020.sbeok.flac16/gd77-10-07d3t04.mp3",
+     "secs": 810
+    },
+    {
+     "date": "1971-02-18",
+     "venue": "Capitol Theater Port Chester, NY",
+     "audio": "https://archive.org/download/gd1971-02-18.sbd.cantor-crouch-diebert-gmb.85478.sbeok.flac16/gd1971-02-18d1t10.mp3",
+     "secs": 458
+    },
+    {
+     "date": "1978-07-08",
+     "venue": "Red Rocks Amphitheatre Morrison, CO",
+     "audio": "https://archive.org/download/gd1978-07-08.sbd.miller.106070.flac16/gd78-07-08d2t06.mp3",
+     "secs": 522
+    }
+   ]
+  },
+  {
+   "band": "dead",
+   "id": "shakedown-street",
+   "name": "Shakedown Street",
+   "page": "/song/shakedown-street/",
+   "tapes": [
+    {
+     "date": "1985-06-30",
+     "venue": "Merriweather Post Pavilion Columbia, MD",
+     "audio": "https://archive.org/download/gd1985-06-30.sbd.miller.89192.sbeok.flac16/gd85-06-30d1t12.mp3",
+     "secs": 801
+    },
+    {
+     "date": "1979-10-25",
+     "venue": "New Haven Coliseum New Haven, CT",
+     "audio": "https://archive.org/download/gd79-10-25.set1aud-set2sbd.miller.22792.sbeok.shnf/gd79-10-25d2t01.mp3",
+     "secs": 1098
+    },
+    {
+     "date": "1982-04-06",
+     "venue": "The Spectrum Philadelphia, PA",
+     "audio": "https://archive.org/download/gd1982-04-06.sbd.miller.105237.flac16/gd82-04-06d2t02.mp3",
+     "secs": 783
+    }
+   ]
+  },
+  {
+   "band": "dead",
+   "id": "peggy-o",
+   "name": "Peggy-O",
+   "page": "/song/peggy-o/",
+   "tapes": [
+    {
+     "date": "1978-04-16",
+     "venue": "Huntington Civic Center Huntington, WV",
+     "audio": "https://archive.org/download/gd1978-04-16.sbd.cantor.motb.81457.sbeok.flac16/gd1978-04-16d1t04.MOTB.mp3",
+     "secs": 462
+    },
+    {
+     "date": "1977-09-03",
+     "venue": "Raceway Park Englishtown, NJ",
+     "audio": "https://archive.org/download/gd77-09-03.sbd.unk.276.sbefixed.shnf/gd77-09-03d1t107.mp3",
+     "secs": 524
+    },
+    {
+     "date": "1977-05-05",
+     "venue": "New Haven Coliseum New Haven, CT",
+     "audio": "https://archive.org/download/gd77-05-05.sbd.stephens.8832.sbeok.shnf/gd77-05-05d2t01.mp3",
+     "secs": 604
+    }
+   ]
+  },
+  {
+   "band": "dead",
+   "id": "sugaree",
+   "name": "Sugaree",
+   "page": "/song/sugaree/",
+   "tapes": [
+    {
+     "date": "1977-05-22",
+     "venue": "The Sportatorium Pembroke Pines, FL",
+     "audio": "https://archive.org/download/gd1977-05-22.150935.sbd.master-reel.miller.flac1644/03%20Sugaree.mp3",
+     "secs": 979
+    },
+    {
+     "date": "1977-05-28",
+     "venue": "Hartford Civic Center Hartford, CT",
+     "audio": "https://archive.org/download/gd77-05-28.sbd.sacks.4983.sbefail.shnf/gd77-05-28d1t03.mp3",
+     "secs": 1292
+    },
+    {
+     "date": "1977-05-19",
+     "venue": "Fox Theatre Atlanta, GA",
+     "audio": "https://archive.org/download/gd77-05-19.sbd.direwolf.3120.sbeok.shnf/gd77-05-19d1t02.mp3",
+     "secs": 980
+    }
+   ]
+  },
+  {
+   "band": "dead",
+   "id": "estimated-prophet",
+   "name": "Estimated Prophet",
+   "page": "/song/estimated-prophet/",
+   "tapes": [
+    {
+     "date": "1978-02-03",
+     "venue": "Dane County Coliseum Madison, WI",
+     "audio": "https://archive.org/download/gd1978-02-03.139370.sbd.miller.flac1644/14EstimatedProphet.mp3",
+     "secs": 731
+    },
+    {
+     "date": "1978-07-08",
+     "venue": "Red Rocks Amphitheatre Morrison, CO",
+     "audio": "https://archive.org/download/gd1978-07-08.sbd.miller.106070.flac16/gd78-07-08d2t01.mp3",
+     "secs": 759
+    },
+    {
+     "date": "1979-12-26",
+     "venue": "Oakland Auditorium Oakland, CA",
+     "audio": "https://archive.org/download/gd1979-12-26.sonyECM250.walker-scotton.miller.89187.sbeok.flac16/gd79-12-26d2t03.mp3",
+     "secs": 905
+    }
+   ]
+  },
+  {
+   "band": "dead",
+   "id": "brokedown-palace",
+   "name": "Brokedown Palace",
+   "page": "/song/brokedown-palace/",
+   "tapes": [
+    {
+     "date": "1972-09-27",
+     "venue": "Stanley Theatre Jersey City, NJ",
+     "audio": "https://archive.org/download/gd72-09-27.sbd.vernon.18106.sbeok.shnf/gd72-09-27d1t09.mp3",
+     "secs": 358
+    },
+    {
+     "date": "1980-10-03",
+     "venue": "Warfield Theater San Francisco, CA",
+     "audio": "https://archive.org/download/gd1980-10-03.nak700.ellner.koucky.89128.sbeok.flac16/gd1980-10-03d3t10.mp3",
+     "secs": 332
+    },
+    {
+     "date": "1972-04-11",
+     "venue": "Newcastle City Hall Newcastle,",
+     "audio": "https://archive.org/download/gd1972-04-11.sbd.jackson.smith.94377.sbeok.flac16/gd1972-04-11.d3t08.mp3",
+     "secs": 405
+    }
+   ]
+  },
+  {
+   "band": "dead",
+   "id": "morning-dew",
+   "name": "Morning Dew",
+   "page": "/song/morning-dew/",
+   "tapes": [
+    {
+     "date": "1977-05-08",
+     "venue": "Barton Hall - Cornell University Ithaca, NY",
+     "audio": "https://archive.org/download/gd77-05-08.sbd.hicks.4982.sbeok.shnf/gd77-05-08eaton-d3t06.mp3",
+     "secs": 830
+    },
+    {
+     "date": "1972-05-26",
+     "venue": "Strand Lyceum London,",
+     "audio": "https://archive.org/download/gd72-05-26.sbd.hollister.12758.sbeok.shnf/gd720526-d3t07.mp3",
+     "secs": 709
+    },
+    {
+     "date": "1987-09-18",
+     "venue": "Madison Square Garden New York, NY",
+     "audio": "https://archive.org/download/gd87-09-18.sbd-remaster.cole.19002.sbeok.shnf/gd1987-09-18d2t06.mp3",
+     "secs": 669
+    }
+   ]
+  },
+  {
+   "band": "dead",
+   "id": "hes-gone",
+   "name": "He's Gone",
+   "page": "/song/hes-gone/",
+   "tapes": [
+    {
+     "date": "1972-08-27",
+     "venue": "Old Renaissance Faire Grounds Veneta, OR",
+     "audio": "https://archive.org/download/gd72-08-27.sbd.orf.3328.sbeok.shnf/gd1972-08-27d2t03-orf.mp3",
+     "secs": 526
+    },
+    {
+     "date": "1981-05-06",
+     "venue": "Nassau Coliseum Uniondale, NY",
+     "audio": "https://archive.org/download/gd81-05-06.glassberg.vernon.17697.sbeok.shnf/gd81-05-06d3t02.mp3",
+     "secs": 705
+    },
+    {
+     "date": "1977-09-03",
+     "venue": "Raceway Park Englishtown, NJ",
+     "audio": "https://archive.org/download/gd77-09-03.sbd.unk.276.sbefixed.shnf/gd77-09-03d3t301-fixed.mp3",
+     "secs": 890
+    }
+   ]
+  },
+  {
+   "band": "dead",
+   "id": "the-music-never-stopped",
+   "name": "The Music Never Stopped",
+   "page": "/song/the-music-never-stopped/",
+   "tapes": [
+    {
+     "date": "1978-04-24",
+     "venue": "Horton Field House - Illinois State University Normal, IL",
+     "audio": "https://archive.org/download/gd1978-04-24.sbd.miller.97543.sbeok.flac16/gd78-04-24d1t12.mp3",
+     "secs": 538
+    },
+    {
+     "date": "1977-05-09",
+     "venue": "War Memorial Buffalo, NY",
+     "audio": "https://archive.org/download/gd77-05-09.sbd.connor.8304.sbeok.shnf/gd1977-05-09d2t02.mp3",
+     "secs": 500
+    },
+    {
+     "date": "1978-02-03",
+     "venue": "Dane County Coliseum Madison, WI",
+     "audio": "https://archive.org/download/gd1978-02-03.139370.sbd.miller.flac1644/11TheMusicNeverStopped.mp3",
+     "secs": 481
+    }
+   ]
+  },
+  {
+   "band": "dead",
+   "id": "bird-song",
+   "name": "Bird Song",
+   "page": "/song/bird-song/",
+   "tapes": [
+    {
+     "date": "1972-08-27",
+     "venue": "Old Renaissance Faire Grounds Veneta, OR",
+     "audio": "https://archive.org/download/gd72-08-27.sbd.orf.3328.sbeok.shnf/gd1972-08-27d2t06-orf.mp3",
+     "secs": 753
+    },
+    {
+     "date": "1973-06-22",
+     "venue": "Pacific Coliseum Vancouver, BC",
+     "audio": "https://archive.org/download/gd1973-06-22.sbd.miller.88526.sbeok.flac16/gd73-06-22d1t06.mp3",
+     "secs": 840
+    },
+    {
+     "date": "1990-03-29",
+     "venue": "Nassau Coliseum Uniondale, NY",
+     "audio": "https://archive.org/download/gd90-03-29.sbd.nawrocki.3389.sbeok.shnf/gd1990-03-29d1t06.mp3",
+     "secs": 821
+    }
+   ]
+  },
+  {
+   "band": "dead",
+   "id": "jack-straw",
+   "name": "Jack Straw",
+   "page": "/song/jack-straw/",
+   "tapes": [
+    {
+     "date": "1979-01-11",
+     "venue": "Nassau Coliseum Uniondale, NY",
+     "audio": "https://archive.org/download/gd1979-01-11.sbd.miller.fix-102430.102446.flac16/gd79-01-11d2t01.mp3",
+     "secs": 372
+    },
+    {
+     "date": "1972-08-27",
+     "venue": "Old Renaissance Faire Grounds Veneta, OR",
+     "audio": "https://archive.org/download/gd72-08-27.sbd.braverman.16582.sbefail.shnf/gd72-08-27d2t03.mp3",
+     "secs": 306
+    },
+    {
+     "date": "1978-01-22",
+     "venue": "McArthur Court, U of Oregon Eugene, OR",
+     "audio": "https://archive.org/download/gd78-01-22.sbd.popi.4974.sbeok.shnf/gd78-01-22d1t07.mp3",
+     "secs": 340
+    }
+   ]
+  },
+  {
+   "band": "dead",
+   "id": "uncle-johns-band",
+   "name": "Uncle John's Band",
+   "page": "/song/uncle-johns-band/",
+   "tapes": [
+    {
+     "date": "1979-12-26",
+     "venue": "Oakland Auditorium Oakland, CA",
+     "audio": "https://archive.org/download/gd1979-12-26.sonyECM250.walker-scotton.miller.89187.sbeok.flac16/gd79-12-26d2t02.mp3",
+     "secs": 610
+    },
+    {
+     "date": "1974-09-18",
+     "venue": "Parc des Expositions Dijon,",
+     "audio": "https://archive.org/download/gd1974-09-18.sbd.miller.20675.shnf/gd74-09-18d1t01.mp3",
+     "secs": 571
+    },
+    {
+     "date": "1970-05-02",
+     "venue": "Harpur College Binghamton, NY",
+     "audio": "https://archive.org/download/gd1970-05-02.138227.sbd.miller.flac1648/13UncleJohnsBand.mp3",
+     "secs": 394
+    }
+   ]
+  },
+  {
+   "band": "dead",
+   "id": "stella-blue",
+   "name": "Stella Blue",
+   "page": "/song/stella-blue/",
+   "tapes": [
+    {
+     "date": "1978-10-21",
+     "venue": "Winterland Arena San Francisco, CA",
+     "audio": "https://archive.org/download/gd1978-10-21.sbd.miller.89721.sbeok.flac16/gd78-10-21d3t04.mp3",
+     "secs": 714
+    },
+    {
+     "date": "1974-06-18",
+     "venue": "Freedom Hall Louisville, KY",
+     "audio": "https://archive.org/download/gd1974-06-18.sbd.miller.89690.sbeok.flac16/gd74-06-18d2t07.mp3",
+     "secs": 527
+    },
+    {
+     "date": "1994-03-21",
+     "venue": "Richfield Coliseum Richfield, OH",
+     "audio": "https://archive.org/download/gd1994-03-21.140296.set2.dsbd.wise.miller.clugston.flac1644/Gd94-03-2109StellaBlue.mp3",
+     "secs": 483
+    }
+   ]
+  },
+  {
+   "band": "dead",
+   "id": "row-jimmy",
+   "name": "Row Jimmy",
+   "page": "/song/row-jimmy/",
+   "tapes": [
+    {
+     "date": "1977-03-20",
+     "venue": "Winterland Arena San Francisco, CA",
+     "audio": "https://archive.org/download/gd77-03-20.sbd.miller.25610.sbeok.shnf/gd77-03-20d2t01.mp3",
+     "secs": 629
+    },
+    {
+     "date": "1977-05-08",
+     "venue": "Barton Hall - Cornell University Ithaca, NY",
+     "audio": "https://archive.org/download/gd77-05-08.sbd.hicks.4982.sbeok.shnf/gd77-05-08eaton-d2t01.mp3",
+     "secs": 824
+    },
+    {
+     "date": "1978-04-12",
+     "venue": "Cameron Indoor Stadium Durham, NC",
+     "audio": "https://archive.org/download/gd78-04-12.sbd.ashley-bertha.14085.sbeok.shnf/gd78-04-12Berthad1t08.mp3",
+     "secs": 649
+    }
+   ]
+  },
+  {
+   "band": "dead",
+   "id": "dark-star",
+   "name": "Dark Star",
+   "page": "/song/dark-star/",
+   "tapes": [
+    {
+     "date": "1972-08-27",
+     "venue": "Old Renaissance Faire Grounds Veneta, OR",
+     "audio": "https://archive.org/download/gd72-08-27.sbd.orf.3328.sbeok.shnf/gd1972-08-27d3t02-orf.mp3",
+     "secs": 1873
+    },
+    {
+     "date": "1970-02-13",
+     "venue": "Fillmore East New York City, NY",
+     "audio": "https://archive.org/download/gd1970-02-13.sbd.miller.fix-97613.97639.sbeok.flac16/gd70-02-13d3t01.mp3",
+     "secs": 1768
+    },
+    {
+     "date": "1969-02-27",
+     "venue": "Fillmore West San Francisco, CA",
+     "audio": "https://archive.org/download/gd69-02-27.sbd.16track.kaplan.6315.sbeok.shnf/gd69-02-27d2t04.mp3",
+     "secs": 1304
+    }
+   ]
+  },
+  {
+   "band": "dead",
+   "id": "loser",
+   "name": "Loser",
+   "page": "/song/loser/",
+   "tapes": [
+    {
+     "date": "1990-03-24",
+     "venue": "Knickerbocker Arena Albany, NY",
+     "audio": "https://archive.org/download/gd1990-03-24.sbd.miller.107873.flac16/gd90-03-24d1t06.mp3",
+     "secs": 474
+    },
+    {
+     "date": "1977-09-03",
+     "venue": "Raceway Park Englishtown, NJ",
+     "audio": "https://archive.org/download/gd77-09-03.sbd.unk.276.sbefixed.shnf/gd77-09-03d2t204.mp3",
+     "secs": 499
+    },
+    {
+     "date": "1977-05-08",
+     "venue": "Barton Hall - Cornell University Ithaca, NY",
+     "audio": "https://archive.org/download/gd77-05-08.sbd.hicks.4982.sbeok.shnf/gd77-05-08eaton-d1t02.mp3",
+     "secs": 532
+    }
+   ]
+  },
+  {
+   "band": "dead",
+   "id": "deal",
+   "name": "Deal",
+   "page": "/song/deal/",
+   "tapes": [
+    {
+     "date": "1989-07-19",
+     "venue": "Alpine Valley Music Theatre East Troy, WI",
+     "audio": "https://archive.org/download/gd1989-07-19.138808.sbd.miller.fixed.flac24/10Deal.mp3",
+     "secs": 588
+    },
+    {
+     "date": "1989-07-04",
+     "venue": "Rich Stadium Orchard Park, NY",
+     "audio": "https://archive.org/download/gd89-07-04.aud.wiley.9045.sbeok.shnf/gd89-07-04d1t09.mp3",
+     "secs": 466
+    },
+    {
+     "date": "1977-05-08",
+     "venue": "Barton Hall - Cornell University Ithaca, NY",
+     "audio": "https://archive.org/download/gd77-05-08.sbd.hicks.4982.sbeok.shnf/gd77-05-08eaton-d1t06.mp3",
+     "secs": 446
+    }
+   ]
+  },
+  {
+   "band": "dead",
+   "id": "bertha",
+   "name": "Bertha",
+   "page": "/song/bertha/",
+   "tapes": [
+    {
+     "date": "1972-08-27",
+     "venue": "Old Renaissance Faire Grounds Veneta, OR",
+     "audio": "https://archive.org/download/gd72-08-27.sbd.orf.3328.sbeok.shnf/gd1972-08-27d1t09-orf.mp3",
+     "secs": 353
+    },
+    {
+     "date": "1972-04-26",
+     "venue": "Jahrhunderthalle Frankfurt,",
+     "audio": "https://archive.org/download/gd1972-04-26.sbd.backus.12884.sbeok.shnf/gd1972-04-26d1t01.mp3",
+     "secs": 338
+    },
+    {
+     "date": "1971-08-06",
+     "venue": "Hollywood Palladium Hollywood, CA",
+     "audio": "https://archive.org/download/gd1971-08-06.fob-SonyECM22p.miller.88816.sbeok.flac16/gd71-08-06d1t01.mp3",
+     "secs": 425
+    }
+   ]
+  },
+  {
+   "band": "dead",
+   "id": "comes-a-time",
+   "name": "Comes A Time",
+   "page": "/song/comes-a-time/",
+   "tapes": [
+    {
+     "date": "1977-05-09",
+     "venue": "War Memorial Buffalo, NY",
+     "audio": "https://archive.org/download/gd77-05-09.sbd.connor.8304.sbeok.shnf/gd1977-05-09d3t05.mp3",
+     "secs": 692
+    },
+    {
+     "date": "1976-07-17",
+     "venue": "Orpheum Theatre San Francisco, CA",
+     "audio": "https://archive.org/download/gd76-07-17.sbd.unknown.243.sbeok.shnf/gd76-07-17d2t02.mp3",
+     "secs": 955
+    },
+    {
+     "date": "1977-05-21",
+     "venue": "Lakeland Civic Center Lakeland, FL",
+     "audio": "https://archive.org/download/gd77-05-21.sbd.boyle.271.sbeok.shnf/d3t03.mp3",
+     "secs": 704
+    }
+   ]
+  },
+  {
+   "band": "dead",
+   "id": "truckin",
+   "name": "Truckin'",
+   "page": "/song/truckin/",
+   "tapes": [
+    {
+     "date": "1974-05-19",
+     "venue": "Portland Memorial Coliseum Portland, OR",
+     "audio": "https://archive.org/download/gd1974-05-19.131464.mtx.dusborne.flac16/gd74-05-19s2t11.mp3",
+     "secs": 939
+    },
+    {
+     "date": "1972-05-26",
+     "venue": "Strand Lyceum London,",
+     "audio": "https://archive.org/download/gd72-05-26.sbd.hollister.12758.sbeok.shnf/gd720526-d3t02.mp3",
+     "secs": 1111
+    },
+    {
+     "date": "1977-11-06",
+     "venue": "Broome County Arena Binghamton, NY",
+     "audio": "https://archive.org/download/gd77-11-06.sbd.nawrocki.283.sbeok.shnf/gd77-11-06d3t06.mp3",
+     "secs": 661
+    }
+   ]
+  },
+  {
+   "band": "dead",
+   "id": "st-stephen",
+   "name": "St. Stephen",
+   "page": "/song/st-stephen/",
+   "tapes": [
+    {
+     "date": "1978-01-22",
+     "venue": "McArthur Court, U of Oregon Eugene, OR",
+     "audio": "https://archive.org/download/gd1978-01-22.sbd.miller.110632.flac16/gd78-01-22d3t04.mp3",
+     "secs": 458
+    },
+    {
+     "date": "1969-02-27",
+     "venue": "Fillmore West San Francisco, CA",
+     "audio": "https://archive.org/download/gd69-02-27.sbd.16track.kaplan.6315.sbeok.shnf/gd69-02-27d2t05.mp3",
+     "secs": 322
+    },
+    {
+     "date": "1977-05-08",
+     "venue": "Barton Hall - Cornell University Ithaca, NY",
+     "audio": "https://archive.org/download/gd77-05-08.sbd.hicks.4982.sbeok.shnf/gd77-05-08eaton-d3t03.mp3",
+     "secs": 298
+    }
+   ]
+  },
+  {
+   "band": "dead",
+   "id": "looks-like-rain",
+   "name": "Looks Like Rain",
+   "page": "/song/looks-like-rain/",
+   "tapes": [
+    {
+     "date": "1972-04-08",
+     "venue": "Wembley Empire Pool - London, England",
+     "audio": "https://archive.org/download/gd1972-04-08.sbd.miller.83714.sbeok.flac16/gd72-04-08d2t01.mp3",
+     "secs": 454
+    },
+    {
+     "date": "1982-10-10",
+     "venue": "Frost Amphitheatre Palo Alto, CA",
+     "audio": "https://archive.org/download/gd82-10-10.sbd.sacks.338.sbefail.shnf/gd82-10-10d1t08.mp3",
+     "secs": 520
+    },
+    {
+     "date": "1976-06-09",
+     "venue": "Boston Music Hall Boston, MA",
+     "audio": "https://archive.org/download/gd1976-06-09.sbd.miller.95399.sbeok.flac16/gd76-06-09d1t08.mp3",
+     "secs": 633
+    }
+   ]
+  },
+  {
+   "band": "dead",
+   "id": "so-many-roads",
+   "name": "So Many Roads",
+   "page": "/song/so-many-roads/",
+   "tapes": [
+    {
+     "date": "1995-07-09",
+     "venue": "Soldier Field Chicago, IL",
+     "audio": "https://archive.org/download/gd1995-07-09.sbd.miller.114369.flac16/gd95-07-09d1t10.mp3",
+     "secs": 705
+    },
+    {
+     "date": "1994-10-01",
+     "venue": "Boston Garden Boston, MA",
+     "audio": "https://archive.org/download/gd1994-10-01.sbd.gorinsky-miller.31992.sbeok.shnf/gd94-10-01d1t09.mp3",
+     "secs": 437
+    },
+    {
+     "date": "1992-06-23",
+     "venue": "Star Lake Amphitheater Burgettstown, PA",
+     "audio": "https://archive.org/download/gd1992-06-23.dsbd.miller.32491.sbeok.flac16/gd92-06-23d2t04.mp3",
+     "secs": 464
+    }
+   ]
+  },
+  {
+   "band": "dead",
+   "id": "sugar-magnolia",
+   "name": "Sugar Magnolia",
+   "page": "/song/sugar-magnolia/",
+   "tapes": [
+    {
+     "date": "1972-08-27",
+     "venue": "Old Renaissance Faire Grounds Veneta, OR",
+     "audio": "https://archive.org/download/gd72-08-27.sbd.orf.3328.sbeok.shnf/gd1972-08-27d3t06-orf.mp3",
+     "secs": 510
+    },
+    {
+     "date": "1972-04-24",
+     "venue": "Rheinhalle Dusseldorf,",
+     "audio": "https://archive.org/download/gd72-04-24.sbd-aud.cotsman.16332.sbeok.shnf/gd72-04-24d3t05.mp3",
+     "secs": 443
+    },
+    {
+     "date": "1972-05-04",
+     "venue": "Olympia Theater Paris,",
+     "audio": "https://archive.org/download/gd1972-05-04.sbd.miller.77294.sbeok.flac16/gd72-05-04d3t04.mp3",
+     "secs": 416
+    }
+   ]
+  }
+ ]
+}

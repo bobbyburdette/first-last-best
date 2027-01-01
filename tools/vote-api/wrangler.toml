@@ -1,0 +1,8 @@
+name = "flb-vote"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "flb-vote"
+database_id = "fill in after: wrangler d1 create flb-vote"
