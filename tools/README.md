@@ -46,3 +46,7 @@ python3 tools/indexnow.py
 - Without a ruling, JerryBase wins. `merge_jerrybase.py` marks every show JerryBase doesn't list as a public Grateful Dead concert (private sessions, other bands, canceled dates, misdated tapes) with `notConcert`. Those shows stay in the data and the archive, but they aren't counted. A `shows` ruling overrides that (`"counts": true/false`, or `"setlist": "ignore"` for a real show whose tape setlist is wrong).
 - A song that only The SetList Program lists for a show, with no tape of it, is shown as unconfirmed and not counted.
 - `shows.json` carries the result for the site: `x` means not a concert; `xs` means the setlist isn't counted. `songs.json` `played` is the counted history. Both are kept in sync by `build_pages.py`.
+
+## Weekly vote
+
+`build_ballot.py` writes `vote/ballot.json` from the Best picks and runners-up. `vote_test.js` checks the page and the vote counter together. Setup for the counter: `vote-api/README.md`.
